@@ -122,7 +122,7 @@ function Invoke-Backup {
             [void](New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dest))
             [IO.File]::WriteAllBytes($dest,$bytes)
         }
-        [void](Invoke-Git @('init','--bare',$gitDir))
+        [void](Invoke-Git @('clone','--bare','--depth=1','--single-branch','--no-tags','--branch','main',$repo,$gitDir))
         $g=@('--git-dir',$gitDir,'-c',"core.hooksPath=$hooks",'-c','user.name=Kuri','-c','user.email=53090535+Kurikatsume@users.noreply.github.com','-c','commit.gpgsign=false','-c','push.gpgsign=false')
         $remote=Invoke-Git ($g+@('ls-remote','--exit-code',$repo,$branch)) @(0,2)
         $parent=$null; $parentTree=$null
