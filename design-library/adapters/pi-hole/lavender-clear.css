@@ -1,0 +1,87 @@
+/* Mistress Design Library 0.1.0 | Generated from tokens.json */
+:root {
+  --m-obsidian: #050409;
+  --m-surface: #161020;
+  --m-surface-raised: #241b32;
+  --m-header: #0d0915;
+  --m-lavender: #caa8ff;
+  --m-lavender-soft: #e0caff;
+  --m-ink: #190f27;
+  --m-porcelain: #fdf9ff;
+  --m-mist: #d8d0e5;
+  --m-muted: #b5abc6;
+  --m-border: #6f6088;
+  --m-success: #8ce2bf;
+  --m-warning: #ffce87;
+  --m-danger: #ff96ac;
+  --m-info: #9ddaff;
+  --m-font: "Mistress Inter", Inter, system-ui, sans-serif;
+  --m-card-radius: 20px;
+  --m-control-radius: 12px;
+  --m-target: 44px;
+}
+:root, [data-mistress-mode="art"] {
+  --m-mode-bg: #050409;
+  --m-mode-surface: #161020;
+  --m-mode-border: #6f6088;
+}
+[data-mistress-mode="night"] {
+  --m-mode-bg: #050409;
+  --m-mode-surface: #161020;
+  --m-mode-border: #6f6088;
+}
+[data-mistress-mode="clear"] {
+  --m-mode-bg: #000000;
+  --m-mode-surface: #111111;
+  --m-mode-border: #b5abc6;
+}
+/* Pi-hole v6 – experimenteller Userstyle, auf /admin/ begrenzen.
+   Nur Darstellung. Statusfarben, Query-Log-Farben, Schaltfunktionen bleiben erhalten.
+   Basis: eingebautes Midnight- oder Deep-Midnight-Theme. */
+:root {
+  --datatable-bgcolor: var(--m-surface) !important;
+  --overlay-bgcolor: var(--m-surface) !important;
+}
+html { color-scheme: dark; }
+body { background-color: var(--m-obsidian) !important; color: var(--m-porcelain) !important; font-family: Inter, system-ui, sans-serif !important; }
+.wrapper, .main-sidebar, .left-side, .main-header .navbar, .main-footer {
+  background-color: var(--m-header) !important; color: var(--m-mist) !important;
+}
+.content-wrapper, .right-side { background-color: var(--m-obsidian) !important; }
+.box, .box-footer, .info-box, .nav-tabs-custom, .nav-tabs-custom .tab-content {
+  background-color: var(--m-surface) !important; color: var(--m-porcelain) !important;
+}
+.box, .info-box, .small-box, .nav-tabs-custom, .modal-content { border-radius: var(--m-card-radius) !important; }
+.box, .info-box, .box-footer, .box-header.with-border, .modal-content { border-color: var(--m-border) !important; }
+.box > .box-header, .box-solid > .box-header { color: var(--m-porcelain) !important; }
+h4 { color: var(--m-lavender) !important; }
+.callout h4 { color: inherit !important; }
+.sidebar a, .main-header .navbar .nav > li > a { color: var(--m-mist) !important; }
+.sidebar-menu > li.active > a, .sidebar-menu > li:hover > a, .sidebar-menu > li > a:focus-visible {
+  border-left-color: var(--m-lavender) !important; color: var(--m-lavender) !important; background-color: var(--m-surface-raised) !important;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--m-lavender) !important; outline-offset: 3px !important;
+}
+.table > tbody > tr.odd, .table > thead > tr.odd { background-color: var(--m-surface-raised) !important; }
+.table > tbody > tr:hover { background-color: #302541 !important; }
+.form-control, .dataTables_wrapper input[type="search"], .btn-default {
+  background-color: var(--m-surface-raised) !important; color: var(--m-porcelain) !important; border-color: var(--m-border) !important;
+}
+.modal-content, .dropdown-menu { background-color: var(--m-surface) !important; color: var(--m-porcelain) !important; }
+.btn-primary { background-color: var(--m-lavender) !important; color: var(--m-ink) !important; border-color: var(--m-lavender) !important; }
+.btn-primary:hover, .btn-primary:focus-visible { background-color: var(--m-lavender-soft) !important; color: var(--m-ink) !important; }
+
+/* User-origin overrides; preserve semantic status colors outside KPI tiles. */
+.main-header .logo, .sidebar-menu .treeview-menu, .sidebar-menu > li.header {
+ background-color: var(--m-header) !important; color: var(--m-mist) !important;
+}
+.text-muted, .help-block { color: var(--m-mist) !important; }
+.content-wrapper .small-box { background-color: var(--m-surface) !important; color: var(--m-porcelain) !important; border: 1px solid var(--m-border) !important; border-radius: var(--m-card-radius) !important; }
+.content-wrapper .small-box.bg-aqua h3, .content-wrapper .small-box.bg-aqua .icon { color: var(--m-lavender) !important; }
+.content-wrapper .small-box.bg-red h3, .content-wrapper .small-box.bg-red .icon { color: var(--m-danger) !important; }
+.content-wrapper .small-box.bg-yellow h3, .content-wrapper .small-box.bg-yellow .icon { color: var(--m-warning) !important; }
+.content-wrapper .small-box.bg-green h3, .content-wrapper .small-box.bg-green .icon { color: var(--m-success) !important; }
+.small-box .small-box-footer { color: var(--m-mist) !important; background-color: rgba(0,0,0,.18) !important; border-radius: 0 0 19px 19px !important; }
+
+:root { --m-obsidian: #000000 !important; --m-surface: #111111 !important; --m-header: #111111 !important; --m-border: #b5abc6 !important; --m-muted: #d8d0e5 !important; }
