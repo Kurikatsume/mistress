@@ -1,5 +1,97 @@
-# mistress
+<div align="center">
 
-A modular, local-first homeserver project.
+<img src="design-library/adapters/github/mistress-banner.svg" width="100%" alt="Mistress — Homeservers for independent homes" />
 
-- [Mistress Design Library](design-library/README.md) — shared design tokens, offline preview and independent adapters for Home Assistant, Pi-hole, Jellyfin and future local web applications.
+**QUEER · LOCAL · AUTONOMOUS**
+
+*Technology as a practice of care.*
+
+[Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Design library](design-library/README.md) · [License](LICENSE)
+
+</div>
+
+---
+
+## Our infrastructure. Our data. Our rules.
+
+Mistress is a modular, local-first homeserver project. It brings system health, backups, networking, smart homes, media and accessible interfaces together — without requiring a cloud platform to keep a home running.
+
+It is being developed in a real household, one practical problem at a time. The goal is not another universal cloud platform, but technology which people can understand, own, maintain and adapt.
+
+<div align="center">
+<img src="design-library/assets/art-wide.webp" width="100%" alt="A woman paints a bright landscape inside a dark industrial room — the Lavender Art artwork." />
+
+*Lavender Art — making digital infrastructure feel like home.*
+</div>
+
+## From global knowledge to individual autonomy
+
+| Scale | What Mistress stands for |
+| :--- | :--- |
+| **Global** | Share knowledge, reusable source code and lessons; reduce dependence on central platforms. |
+| **Community** | Independent households can support one another through shared skills, not shared control over private data. |
+| **Household** | A local server coordinates services, backups and infrastructure chosen by the people who live there. |
+| **Devices** | Small independent modules observe systems and networks with explicit permissions and readable status. |
+| **Individual** | Each person chooses their own interface, accessibility preferences, alerts and level of automation. |
+
+These are design principles and a direction for development, not a claim that a federation or multi-household management system already exists.
+
+## What is working today
+
+**Development snapshot · 26 December 2026**
+
+| Module | Development status | Source / detail |
+| :--- | :--- | :--- |
+| Mistress Core & Health | 🟢 Local prototype running | Health, memory, systemd scheduling and status export; Linux sources still to be exported |
+| Communication Center | 🟢 Local prototype running | Local notifications and Home Assistant message export |
+| Backup | 🟡 Implemented; verification needed | Scheduled backups and Git checkpoints; full restore and privilege-boundary review remain open |
+| Network 0.2 | 🟡 Local prototype; timer installed | Read-only router inventory, DNS/DHCP checks, changes and TLS pinning; first unattended run not yet verified |
+| Windows Process Center 0.4 | 🟡 Working prototype | [Process Center](windows/process-agent/Mistress-Process-Center-v0.4.ps1) · progress protocol, ETA where work size is known |
+| Home Assistant | 🟢 Local integration running | Local dashboard, themes, sensors and mobile access |
+| Media | 🟡 Experimental customization | Local icon layer; visual and update compatibility review pending |
+| Design Library 0.1 | 🟢 Source available | [Design system](design-library/README.md) · tokens, fonts, assets and adapters |
+| Pi-hole | 🟡 Browser-only theme tested | Art / Night / Clear; experimental scoped userstyle, not a server patch |
+| Jellyfin | 🟡 Adapter prepared | Custom CSS; live testing remains open |
+
+🟢 Working or present as indicated · 🟡 Prototype, partial coverage or verification pending · ⚪ Planned
+
+**Important:** a module running on the development homeserver does not mean its complete installer or source is available here yet. This repository is a development checkpoint, not a turnkey distribution or a complete system backup.
+
+## Lavender Art · a shared visual language
+
+| Art | Night | Clear |
+| :--- | :--- | :--- |
+| Obsidian, lavender and original artwork | Quiet dark surfaces | Higher contrast, no artwork |
+| Expressive | Focused | Readable |
+
+The [Mistress Design Library](design-library/README.md) supplies a common palette, local Inter fonts and independent adapters. The offline preview demonstrates the interface without connecting to a homeserver. Clear is a contrast-oriented theme, not a certified accessibility standard.
+
+## What comes next
+
+- **Safety and reliability:** restore tests, unattended network checks, least-privilege review and reproducible installation.
+- **A connected control center:** connect network summaries, notifications and process progress to one dashboard.
+- **A personal digital home:** local document and media management, accessible controls, independent backups.
+- **Optional local AI:** private, resource-aware assistance with explicit permissions and no default external inference.
+- **Community-ready modules:** share tested installations and documentation without centrally managing other households.
+
+[Read the detailed roadmap →](docs/ROADMAP.md)
+
+## Principles
+
+- Local first — external services are deliberate choices, not runtime requirements.
+- Read before write — observe, explain and ask before security-sensitive actions.
+- Privacy by design — keep credentials, raw network reports, personal files and backups outside version control.
+- Care and accessibility — calm interfaces, clear status, reversible changes and room for individual needs.
+- Solidarity — share what we learn, not control of each other's systems.
+
+---
+
+<div align="center">
+
+**LOCAL FIRST.**
+
+*Built for autonomy.*
+
+**A project by [Kuri](https://github.com/Kurikatsume).** · Est. 2026
+
+</div>

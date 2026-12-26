@@ -1,4 +1,13 @@
+<div align="center">
+<img src="adapters/github/mistress-banner.svg" width="100%" alt="Mistress" />
+
 # Mistress Design Library · 0.1.0
+
+[Projektstart](../README.md) · [Roadmap](../docs/ROADMAP.md) · [Architektur](../docs/ARCHITECTURE.md)
+</div>
+
+<img src="assets/art-wide.webp" width="650" alt="Lavender Art — eine Frau malt eine leuchtende Landschaft in einem dunklen Industrieraum." />
+
 
 **Local first.** Eine zusammenhängende visuelle Identität für eigenständige Homeserver. Alle Module sind optional und unabhängig. Die Bibliothek ändert weder DNS-Regeln noch Datenzugriffe, Container-Rechte oder Automatik.
 
@@ -22,6 +31,8 @@
 - Keine Logs mit privaten Daten im Designpaket, keine externen Requests im Design selbst. Keine laufenden Timer, Datenbanken, API-Aufrufe oder zusätzlichen Container.
 
 ## Ordner und Ausbaustufen
+
+**Entwicklungsnotiz · 26.12.2026:** Auf dem Entwicklungssystem sind frühere Lavender-Art-Themes in Home Assistant bereits aktiv. Der Pi-hole-Browseragent hat die drei Designvarianten in einer separaten Vorschau getestet. Das ist keine Freigabe für einen serverseitigen Patch. Der hier versionierte Adapterstand und lokal weiterentwickelte Skripte sind nicht zwingend identisch. Siehe die [Roadmap](../docs/ROADMAP.md).
 
 | Modul | Enthalten | Status |
 | --- | --- | --- |

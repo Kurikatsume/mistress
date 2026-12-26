@@ -1,0 +1,55 @@
+<div align="center">
+<img src="../design-library/adapters/github/mistress-banner.svg" width="100%" alt="Mistress" />
+
+# Architecture & autonomy
+
+[Home](../README.md) · [Roadmap](ROADMAP.md)
+</div>
+
+Mistress is a collection of local modules. Each has a bounded responsibility. It is not a single privileged process with unrestricted access to the household.
+
+## Layers
+
+| Layer | Responsibility | Status |
+| :--- | :--- | :--- |
+| Shared knowledge | Version-controlled code, design tokens, documentation | Repository exists; source coverage incomplete |
+| Community | Exchange documentation and provide consent-based assistance | Vision |
+| Household | Raspberry Pi / Debian, containerized services, local network and backup | Development installation |
+| Observation | Health, network inventory, backups and process progress | Separate prototypes |
+| Presentation | Home Assistant dashboard, notification center, Windows process center | Partial integration |
+| Individual | Device and user preferences, local interfaces, permissions | In development |
+
+## Current and intended data flow
+
+```mermaid
+flowchart TD
+    G["Shared knowledge / Git repository"] -. "reviewed code and docs only" .-> H["Independent household"]
+    H --> S["Local server and services"]
+    S --> A["Health and backup status"]
+    S --> N["Network audit (read-only)"]
+    W["Windows jobs"] --> P["Process Center"]
+    A --> D["Home Assistant dashboard / messages"]
+    N -. "sanitized summary — planned" .-> D
+    D --> U["Individual interface"]
+    P --> U
+```
+
+Solid lines describe existing arrangements or conceptual local relationships. Dotted connections describe intended boundaries or planned integration; they are not claims of a deployed synchronization system.
+
+## Trust boundaries
+
+- Core agent runs as an unprivileged user. Privileged collectors and backup operations remain separate; review their filesystem permissions and input validation before distributing them.
+- Network agent 0.2 currently runs under a local Linux user. It reads permitted router actions through HTTPS with a pinned certificate. A first-use pin is not independent proof of router identity.
+- Network reports and router credentials stay in a private local state/configuration directory. Credentials require protection beyond file permissions if the threat model includes access as that user or root.
+- A network check cannot prove the absence of vulnerabilities or all external exposure. Unknown or partial checks must remain visible.
+- Home Assistant should receive only the minimal non-sensitive summary, with an explicit stale/unknown state. Network summary integration is planned, not installed.
+- Windows task progress is separate from network management and firewall control; a process counter alone cannot determine remaining work.
+- Git is for reviewed source, synthetic configuration templates and documentation. It is neither the credential store nor a full data backup.
+
+## Design as infrastructure
+
+Lavender Art uses the shared [design tokens](../design-library/tokens.json), local fonts and locally stored artwork. Art, Night and Clear are interchangeable presentation choices. Themes never grant permissions or modify device state.
+
+<img src="../design-library/assets/art-wide.webp" width="650" alt="Lavender Art: an industrial interior transformed by a painted landscape." />
+
+**We share knowledge, not control over each other's data.**
