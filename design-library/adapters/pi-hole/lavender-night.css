@@ -83,3 +83,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .content-wrapper .small-box.bg-yellow h3, .content-wrapper .small-box.bg-yellow .icon { color: var(--m-warning) !important; }
 .content-wrapper .small-box.bg-green h3, .content-wrapper .small-box.bg-green .icon { color: var(--m-success) !important; }
 .small-box .small-box-footer { color: var(--m-mist) !important; background-color: rgba(0,0,0,.18) !important; border-radius: 0 0 19px 19px !important; }
+
+/* v0.3: compact KPI icons, consistent borders and readable links. */
+.content-wrapper .small-box { position: relative; }
+.content-wrapper .small-box > .inner { padding-right: 48px !important; }
+.content-wrapper .small-box h3 { font-size: clamp(20px, 2.1vw, 32px) !important; white-space: normal !important; overflow-wrap: anywhere; }
+.content-wrapper .small-box .icon { font-size: 30px !important; right: 12px !important; top: 12px !important; opacity: .8; pointer-events: none; }
+.content-wrapper .small-box:hover .icon { font-size: 30px !important; }
+.content-wrapper .box { border: 1px solid var(--m-border) !important; }
+.content-wrapper .table a { color: var(--m-lavender) !important; }
+.content-wrapper .table-striped > tbody > tr:nth-of-type(odd) { background-color: var(--m-surface-raised) !important; }
+.sidebar-menu > li > a { padding-top: 13px !important; padding-bottom: 13px !important; }
