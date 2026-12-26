@@ -58,15 +58,17 @@ def b64(name):return base64.b64encode((ROOT/'assets'/name).read_bytes()).decode(
 pi_art=(ROOT/'adapters/pi-hole/lavender-night.css').read_text()+f'''
 /* Optional artwork; retain opaque cards and readable labels. */
 .content-wrapper {{
-  background: linear-gradient(90deg, rgba(5,4,9,.88), rgba(5,4,9,.64)), url("data:image/webp;base64,{b64('art-wide.webp')}") center top / cover no-repeat var(--m-obsidian);
+  background: linear-gradient(90deg, rgba(5,4,9,.60), rgba(5,4,9,.28)), url("data:image/webp;base64,{b64('art-wide.webp')}") center top / cover no-repeat fixed var(--m-obsidian) !important;
 }}
 @media (orientation: portrait) {{
  .content-wrapper {{
-  background-image: linear-gradient(90deg, rgba(5,4,9,.88), rgba(5,4,9,.64)), url("data:image/webp;base64,{b64('art-portrait.webp')}");
+  background-image: linear-gradient(90deg, rgba(5,4,9,.60), rgba(5,4,9,.28)), url("data:image/webp;base64,{b64('art-portrait.webp')}") !important;
  }}
 }}
 '''
+pi_art += '\n.content-wrapper .box, .content-wrapper .small-box { background-color: rgba(22,16,32,.88) !important; }\n'
 write('adapters/pi-hole/lavender-art.css',pi_art)
+write('adapters/pi-hole/lavender-clear.css', (ROOT/'adapters/pi-hole/lavender-night.css').read_text() + '\n:root { --m-obsidian: #000000 !important; --m-surface: #111111 !important; --m-header: #111111 !important; --m-border: #b5abc6 !important; --m-muted: #d8d0e5 !important; }\n')
 preview=(ROOT/'templates/preview.html').read_text()
 for old,new in {'/*__TOKENS__*/':base,'__FONT__':b64('Inter.woff2'),'__ART__':b64('art-wide.webp'),'__PORTRAIT__':b64('art-portrait.webp'),'__FONT_LICENSE__':html.escape((ROOT/'assets/OFL.txt').read_text())}.items():preview=preview.replace(old,new)
 write('Vorschau.html',preview)
