@@ -56,17 +56,18 @@ write('adapters/home-assistant/fonts.css',fontcss)
 def b64(name):return base64.b64encode((ROOT/'assets'/name).read_bytes()).decode('ascii')
 # Optional fully local Pi-hole art style. No URL to an external server.
 pi_art=(ROOT/'adapters/pi-hole/lavender-night.css').read_text()+f'''
-/* Optional artwork; retain opaque cards and readable labels. */
-.content-wrapper {{
+/* Optional artwork; translucent cards. */
+html body .content-wrapper {{
   background: linear-gradient(90deg, rgba(5,4,9,.60), rgba(5,4,9,.28)), url("data:image/webp;base64,{b64('art-wide.webp')}") center top / cover no-repeat fixed var(--m-obsidian) !important;
 }}
 @media (orientation: portrait) {{
- .content-wrapper {{
+ html body .content-wrapper {{
   background-image: linear-gradient(90deg, rgba(5,4,9,.60), rgba(5,4,9,.28)), url("data:image/webp;base64,{b64('art-portrait.webp')}") !important;
  }}
 }}
 '''
 pi_art += '\n.content-wrapper .box, .content-wrapper .small-box { background-color: rgba(22,16,32,.88) !important; }\n'
+pi_art += '\nhtml body .content-wrapper { background-color: transparent !important; }\n'
 write('adapters/pi-hole/lavender-art.css',pi_art)
 write('adapters/pi-hole/lavender-clear.css', (ROOT/'adapters/pi-hole/lavender-night.css').read_text() + '\n:root { --m-obsidian: #000000 !important; --m-surface: #111111 !important; --m-header: #111111 !important; --m-border: #b5abc6 !important; --m-muted: #d8d0e5 !important; }\n')
 preview=(ROOT/'templates/preview.html').read_text()
