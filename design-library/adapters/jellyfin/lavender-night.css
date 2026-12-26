@@ -1,0 +1,64 @@
+/* Mistress Design Library 0.1.0 | Generated from tokens.json */
+:root {
+  --m-obsidian: #050409;
+  --m-surface: #161020;
+  --m-surface-raised: #241b32;
+  --m-header: #0d0915;
+  --m-lavender: #caa8ff;
+  --m-lavender-soft: #e0caff;
+  --m-ink: #190f27;
+  --m-porcelain: #fdf9ff;
+  --m-mist: #d8d0e5;
+  --m-muted: #b5abc6;
+  --m-border: #6f6088;
+  --m-success: #8ce2bf;
+  --m-warning: #ffce87;
+  --m-danger: #ff96ac;
+  --m-info: #9ddaff;
+  --m-font: "Mistress Inter", Inter, system-ui, sans-serif;
+  --m-card-radius: 20px;
+  --m-control-radius: 12px;
+  --m-target: 44px;
+}
+:root, [data-mistress-mode="art"] {
+  --m-mode-bg: #050409;
+  --m-mode-surface: #161020;
+  --m-mode-border: #6f6088;
+}
+[data-mistress-mode="night"] {
+  --m-mode-bg: #050409;
+  --m-mode-surface: #161020;
+  --m-mode-border: #6f6088;
+}
+[data-mistress-mode="clear"] {
+  --m-mode-bg: #000000;
+  --m-mode-surface: #111111;
+  --m-mode-border: #b5abc6;
+}
+/* Jellyfin Web – Nachtmodus, Dashboard > Branding > Custom CSS.
+   Keine externen Ressourcen; native Apps können das CSS ignorieren. */
+:root {
+  --jf-palette-background-default: var(--m-obsidian);
+  --jf-palette-background-paper: var(--m-surface);
+  --jf-palette-text-primary: var(--m-porcelain);
+  --jf-palette-text-secondary: var(--m-mist);
+  --jf-palette-primary-main: var(--m-lavender);
+  --jf-palette-primary-contrastText: var(--m-ink);
+  --jf-card-borderRadius: var(--m-card-radius);
+}
+html { background: var(--m-obsidian); color-scheme: dark; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--m-porcelain); }
+.backgroundContainer { background-color: var(--m-obsidian); }
+.skinHeader { background-color: var(--m-header); color: var(--m-porcelain); }
+.paperList, .visualCardBox, .dialog, .mainDrawer {
+  background-color: var(--m-surface); color: var(--m-porcelain);
+}
+.cardImageContainer, .visualCardBox, .paperList { border-radius: var(--m-card-radius); }
+.emby-button-raised.button-submit, .button-submit {
+  background-color: var(--m-lavender); color: var(--m-ink);
+  border-radius: var(--m-control-radius);
+}
+.emby-tab-button-active { color: var(--m-lavender); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--m-lavender); outline-offset: 3px;
+}

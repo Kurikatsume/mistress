@@ -1,0 +1,9 @@
+Build OK: 0.1.0
+Preview: 5 application switches and 3 theme switches tested in DOM double.
+Contrast: 21 combinations >= 4.5:1
+HA: 3 distinct YAML themes valid
+Build deterministic
+Service CSS: no external asset references; optional Pi-hole artwork embedded
+Web CSS: all relative asset paths resolve
+Installer: dry-run, install, idempotency, conflict protection and removal tested
+Browser rendering test not run: set CHROMIUM_BIN to a working Chromium executable.

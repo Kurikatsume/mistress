@@ -1,0 +1,37 @@
+/* Mistress Design Library 0.1.0 | Generated from tokens.json */
+:root {
+  --m-obsidian: #050409;
+  --m-surface: #161020;
+  --m-surface-raised: #241b32;
+  --m-header: #0d0915;
+  --m-lavender: #caa8ff;
+  --m-lavender-soft: #e0caff;
+  --m-ink: #190f27;
+  --m-porcelain: #fdf9ff;
+  --m-mist: #d8d0e5;
+  --m-muted: #b5abc6;
+  --m-border: #6f6088;
+  --m-success: #8ce2bf;
+  --m-warning: #ffce87;
+  --m-danger: #ff96ac;
+  --m-info: #9ddaff;
+  --m-font: "Mistress Inter", Inter, system-ui, sans-serif;
+  --m-card-radius: 20px;
+  --m-control-radius: 12px;
+  --m-target: 44px;
+}
+:root, [data-mistress-mode="art"] {
+  --m-mode-bg: #050409;
+  --m-mode-surface: #161020;
+  --m-mode-border: #6f6088;
+}
+[data-mistress-mode="night"] {
+  --m-mode-bg: #050409;
+  --m-mode-surface: #161020;
+  --m-mode-border: #6f6088;
+}
+[data-mistress-mode="clear"] {
+  --m-mode-bg: #000000;
+  --m-mode-surface: #111111;
+  --m-mode-border: #b5abc6;
+}

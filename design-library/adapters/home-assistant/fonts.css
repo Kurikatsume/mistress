@@ -1,0 +1,5 @@
+/* Mistress Design Library 0.1.0 | Generated from tokens.json */
+@font-face { font-family: "Mistress Inter"; src: url("./Inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mistress Inter"; src: url("./Inter-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+:root { --mistress-design-art: url("./art-wide.webp"); }
+@media (orientation: portrait) { :root { --mistress-design-art: url("./art-portrait.webp"); } }
