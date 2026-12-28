@@ -3,114 +3,113 @@
 
 # Mistress Design Library · 0.1.0
 
-[Projektstart](../README.md) · [Roadmap](../docs/ROADMAP.md) · [Architektur](../docs/ARCHITECTURE.md)
+[Project home](../README.md) · [Roadmap](../docs/ROADMAP.md) · [Architecture](../docs/ARCHITECTURE.md)
 </div>
 
-<img src="assets/art-wide.webp" width="650" alt="Lavender Art — eine Frau malt eine leuchtende Landschaft in einem dunklen Industrieraum." />
+<img src="assets/art-wide.webp" width="650" alt="Lavender Art — a woman paints a luminous landscape in a dark industrial room." />
 
+**Local first.** A cohesive visual identity for independent homeservers. All modules are optional and independent. The library leaves DNS rules, data access, container privileges and automation unchanged.
 
-**Local first.** Eine zusammenhängende visuelle Identität für eigenständige Homeserver. Alle Module sind optional und unabhängig. Die Bibliothek ändert weder DNS-Regeln noch Datenzugriffe, Container-Rechte oder Automatik.
+## Preview
 
-## Vorschau
+Open `Vorschau.html` in a local browser. Switch between applications and the three themes. The preview uses example data and requires no connection to the homeserver, cookies, external fonts or external resources. Its design draws on the existing Lavender Art website while omitting personal information, the portrait and QR code.
 
-`Vorschau.html` lokal im Browser öffnen. Anwendungen und drei Themes umschalten. Keine Verbindung zum Homeserver, keine Cookies, keine externen Fonts oder Ressourcen. Die Daten sind Beispiele. Das Design orientiert sich an der vorhandenen Lavender-Art-Webseite, ohne deren persönliche Angaben, Porträt oder QR-Code zu übernehmen.
-
-| Theme | Zweck |
+| Theme | Purpose |
 | --- | --- |
-| Lavender Art | Originalgemälde, Obsidian, Lavender, Inter |
-| Lavender Night | Ruhige, dunkle, klare Oberfläche ohne Artwork |
-| Lavender Clear | Höherer Kontrast, klarere Kartenumrandungen, ohne Artwork; kein geprüfter Barrierefreiheitsstandard |
+| Lavender Art | Original artwork, Obsidian, Lavender and Inter |
+| Lavender Night | A calm, clear dark interface without artwork |
+| Lavender Clear | Higher contrast and clearer card outlines without artwork. Accessibility certification has not been performed. |
 
-### Gestaltungsregeln
+### Design guidelines
 
-- Obsidian #050409, Oberfläche #161020, Lavender #CAA8FF, Porcelain #FDF9FF, Mist #D8D0E5.
-- Inter 100–900, lokale WOFF2-Schriftdateien, System-Fallback. Kartenradius 20 px, interaktive Elemente möglichst mindestens 44 px.
-- Grün/Mint = OK; Amber = prüfen; Rosa = Fehler; Blau = Information. Immer zusammen mit Text oder Icon. Aktive Leuchten nicht mit Warnungen verwechseln.
-- Keine Animation als Voraussetzung für eine Aktion; reduzierte Bewegung berücksichtigen.
-- Artwork als ruhige Bühne, nicht als Textuntergrund. Kleine mobile Ansichten nutzen die Hochformatfassung.
-- Keine Logs mit privaten Daten im Designpaket, keine externen Requests im Design selbst. Keine laufenden Timer, Datenbanken, API-Aufrufe oder zusätzlichen Container.
+- Obsidian #050409, surface #161020, Lavender #CAA8FF, Porcelain #FDF9FF, Mist #D8D0E5.
+- Inter 100–900, local WOFF2 fonts and system font fallback. Card radius 20 px, interactive elements at least 44 px where practical.
+- Green/mint indicates OK, amber indicates review, pink indicates an error and blue indicates information. Always accompany color with text or an icon. Distinguish active lights from warnings.
+- Make actions possible without animation and respect reduced-motion preferences.
+- Use artwork as a quiet background element with readable text on separate surfaces. Small mobile layouts use the portrait artwork.
+- Keep private logs out of the design package. The design makes no external requests and needs no running timers, databases, API calls or additional containers.
 
-## Ordner und Ausbaustufen
+## Modules and development status
 
-**Entwicklungsnotiz · 26.12.2026:** Auf dem Entwicklungssystem sind frühere Lavender-Art-Themes in Home Assistant bereits aktiv. Der Pi-hole-Browseragent hat die drei Designvarianten in einer separaten Vorschau getestet. Das ist keine Freigabe für einen serverseitigen Patch. Der hier versionierte Adapterstand und lokal weiterentwickelte Skripte sind nicht zwingend identisch. Siehe die [Roadmap](../docs/ROADMAP.md).
+**Development note · 26 December 2026.** Earlier Lavender Art themes were already active in Home Assistant on the development system. The Pi-hole browser agent tested all three variants in a separate preview. This did not establish readiness for a server-side patch. The versioned adapters may differ from locally developed scripts. See the [roadmap](../docs/ROADMAP.md).
 
-| Modul | Enthalten | Status |
+| Module | Included | Status |
 | --- | --- | --- |
-| Home Assistant | 3 YAML-Themes, lokale Fonts und Artwork | Konfiguration vorbereitet, Zielsystemtest offen |
-| Pi-hole 6 | `adapters/pi-hole/lavender-night.css` | Experimenteller Browser-Userstyle (Night / Art); noch nicht auf deinem Container erprobt |
-| Jellyfin | `adapters/jellyfin/lavender-night.css` | Custom CSS für Jellyfin Web; Test auf deiner Version offen |
-| GitHub | Neutrales Mistress-SVG, Markdown-Anleitung | Statischer Banner; vorhandenes Profil unverändert |
-| Web / Aktenschrank | `adapters/web/mistress.css` | Wiederverwendbare Komponenten; kein Dokumentenspeicher/Backend |
-| Gemeinsame Basis | `tokens.json`, `tokens.css`, `assets` | Eine zentrale Farb- und Typografiedefinition |
+| Home Assistant | 3 YAML themes, local fonts and artwork | Configuration prepared. Verify on the target system. |
+| Pi-hole 6 | `adapters/pi-hole/lavender-night.css` and optional variants | Experimental browser userstyles. Test against the target container version. |
+| Jellyfin | `adapters/jellyfin/lavender-night.css` | Custom CSS for Jellyfin Web. Target version test pending. |
+| GitHub | Neutral Mistress SVG and Markdown instructions | Static banner. Existing profile remains independent. |
+| Web / document archive | `adapters/web/mistress.css` | Reusable presentation components. No document store or backend. |
+| Shared foundation | `tokens.json`, `tokens.css`, `assets` | Central color and typography definitions. |
 
-## Home Assistant: Installation als zusätzliches Theme
+## Home Assistant — install additional themes
 
-Die vorhandenen Themes Lavender Art, Lavender Night und Aubergine & Brass werden nicht ersetzt. Neue Varianten heißen **MDL · Lavender Art**, **MDL · Lavender Night** und **MDL · Lavender Clear**.
+The existing Lavender Art, Lavender Night and Aubergine & Brass themes remain intact. The new variants are **MDL · Lavender Art**, **MDL · Lavender Night** and **MDL · Lavender Clear**.
 
-Die ZIP auf den Pi übertragen, in einen neuen Ordner entpacken und in das Verzeichnis Mistress-Design-Library wechseln. Vorab lokales Backup der HA-Konfiguration erstellen.
+Transfer the design library package to the Pi, extract it into a new directory and enter the directory containing `install-ha.py`. Back up the local Home Assistant configuration first.
 
-Auf dem Pi, nachdem du per SSH verbunden bist:
+On the Pi, after connecting via SSH:
 
 ```bash
 python3 install-ha.py --config "$HOME/homeserver/homeassistant"
 ```
 
-Das ist nur eine Vorschau. Wenn die Pfade stimmen:
+This previews the installation. If the paths and proposed changes are correct:
 
 ```bash
 sudo python3 install-ha.py --config "$HOME/homeserver/homeassistant" --apply
 docker exec homeassistant python -m homeassistant --script check_config --config /config
 ```
 
-Die Installation setzt voraus, dass `frontend: themes: !include_dir_merge_named themes` (als korrekt eingerückte YAML-Zeilen) bereits eingerichtet ist, wie in deiner bisherigen Installation. Das Skript ergänzt nur neue Dateien, überschreibt keine fremden Dateien und prüft Prüfsummen. Kein Neustart. Falls die Prüfung einen Fehler meldet, nicht aktivieren; die neuen Dateien wieder entfernen.
+Adjust the example configuration path and container name to the actual installation. The existing configuration must already include `frontend: themes: !include_dir_merge_named themes` as properly indented YAML lines. The script adds new files, preserves unrelated files and verifies checksums. It does not restart Home Assistant. If validation reports an error, avoid activating the themes and remove the new files.
 
-Für die eigene Schrift und das mobile Artwork unter Einstellungen → Dashboards → Ressourcen einmalig `/local/mistress-design-v01/fonts.css` als Stylesheet anlegen, sofern die installierte HA-Version diese Ressourcenauswahl anbietet. Falls nicht, funktionieren die YAML-Farbwerte mit Systemschrift und dem breiten Artwork. In Entwicklerwerkzeuge → Aktionen `frontend.reload_themes` ausführen (kein Bash-Befehl) und im eigenen Profil ein neues Theme wählen. Nicht global für alle Personen ändern.
+To use the custom font and mobile artwork, add `/local/mistress-design-v01/fonts.css` as a stylesheet under Settings → Dashboards → Resources, where this resource option is supported by the installed version. Otherwise the YAML color values work with the system font and wide artwork. In Developer Tools → Actions, run `frontend.reload_themes` (a Home Assistant action) and select the new theme in your profile. Keep the global theme unchanged for other people.
 
-**Rückbau:** Erst vorheriges Theme auswählen und den neuen Stylesheet-Ressourceneintrag löschen. Dann `sudo python3 install-ha.py --config "$HOME/homeserver/homeassistant" --remove --apply` ausführen. Das Skript entfernt nur dateiidentische Paketdateien. Themes erneut laden. Alte Themes bleiben erhalten.
+**Rollback.** Select the previous theme and remove the new stylesheet resource entry. Run `sudo python3 install-ha.py --config "$HOME/homeserver/homeassistant" --remove --apply`. The script removes only matching package files. Reload the themes. Existing themes remain intact.
 
-Hinweis: Einzelne Lampen können weiterhin ihre tatsächliche Lichtfarbe anzeigen; native HA-Karten unterscheiden sich. Farbvariablen ändern keine physische Lichtfarbe.
+Individual lights may still display their actual light color. Native Home Assistant cards vary. Theme variables do not change physical lighting.
 
-## Pi-hole 6: sicherer Test ohne Servereingriff
+## Pi-hole 6 — test in the browser
 
-Pi-hole 6 unterstützt nur fest definierte Themes per Einstellung. Einen offiziellen frei importierbaren CSS-Adapter gibt es in der dokumentierten Schnittstelle nicht. Deshalb liefert das Paket einen **optionalen, lokal begrenzten Userstyle**; noch kein Docker-Mount oder Patch. Bei Pi-hole zunächst Midnight/Deep Midnight auswählen, damit alle nicht überschriebenen Elemente dunkel bleiben. In Firefox Entwicklerwerkzeuge → Stilbearbeitung → neues Stylesheet legen; den Inhalt von `adapters/pi-hole/lavender-night.css` einfügen. Alternativ `adapters/pi-hole/lavender-art.css` mit eingebetteten Hintergrundbildern (keine externen Bildquellen). Der Test gilt nur für die aktuelle Seite und lässt sich mit Neuladen rückgängig machen. Eine dauerhaft installierte, auf die exakte lokale Pi-hole-Admin-URL begrenzte Userstyle-Erweiterung wäre optional, aber hat zusätzliche Browserberechtigungen; nicht für dieses Design erforderlich.
+The documented Pi-hole 6 configuration interface offers predefined themes. The library supplies an **optional browser-local userstyle**, with no Docker mount or server patch. Start by selecting Midnight/Deep Midnight in Pi-hole so that unchanged elements remain dark. In Firefox, open Developer Tools → Style Editor and create a stylesheet. Paste the contents of `adapters/pi-hole/lavender-night.css`. Alternatively, use `adapters/pi-hole/lavender-art.css` with embedded backgrounds and no external image sources. Reload the page to undo this temporary test. An optional persistent userstyle extension scoped to the precise local Pi-hole admin URL requires additional browser permissions.
 
-Vor einem serverseitigen Adapter erst die installierte Version, die Webdateien und den aktuellen Compose-Mount lesen. Der spätere Adapter müsste revisionsgebunden, schreibgeschützt, reversibel und getrennt von DNS/FTL installiert werden. Keine Modifikation der Web-App und kein Pi-hole-Neustart in diesem Paket.
+Before developing a server-side adapter, inspect the installed version, web files and existing Compose mounts. Any future adapter should be version-specific, read-only, reversible and installed separately from DNS/FTL. This package makes no web application modifications and does not restart Pi-hole.
 
-## Jellyfin Web: offizielles Custom-CSS-Feld
+## Jellyfin Web — Custom CSS
 
-Unter Dashboard → Branding → Custom CSS den bestehenden Inhalt zuerst als Kopie sichern. Inhalt von `adapters/jellyfin/lavender-night.css` einfügen (falls bereits eigenes CSS vorhanden ist, die Regeln nach Prüfung ergänzen), speichern, Webclient testen. Bei Problemen alten Inhalt zurücksetzen. Das CSS gehört in das Feld und nicht in die Shell. Native Clients, insbesondere TV-Apps, können es ignorieren. Keine externen Poster, Fonts oder Skripte nötig; verwendet Inter, wenn als Systemschrift auf dem Client installiert, ansonsten Systemschrift.
+In Dashboard → Branding → Custom CSS, save a copy of the existing content first. Paste the contents of `adapters/jellyfin/lavender-night.css` or merge reviewed rules with existing custom CSS. Save and test the web client. Restore the previous content if problems occur. The CSS belongs in the settings field. Native clients, especially television apps, may ignore it. No external posters, fonts or scripts are needed. The theme uses Inter if installed on the client and falls back to the system font.
 
-## Web und digitaler Aktenschrank
+## Web and digital document archive
 
-Für eigene Oberflächen `adapters/web/mistress.css` relativ einbinden und die ganze Ordnerstruktur erhalten. Beispiel-HTML:
+Include `adapters/web/mistress.css` using a relative path and preserve the directory structure. Example HTML:
 
 ```html
 <link rel="stylesheet" href="adapters/web/mistress.css">
 <main class="mistress-ui" data-mistress-mode="art">
-  <section class="mistress-artwork mistress-card"><h1>Mein Zuhause</h1></section>
-  <article class="mistress-card"><h2>Dokumente</h2><p>Lokale Anwendung</p></article>
+  <section class="mistress-artwork mistress-card"><h1>My home</h1></section>
+  <article class="mistress-card"><h2>Documents</h2><p>Local application</p></article>
 </main>
 ```
 
-Das ist ausschließlich Darstellung. Sichere Authentifizierung, Zugriffsrechte, Fernzugriff und Backup benötigen eine tatsächliche Anwendung.
+The adapter provides the presentation layer. Secure authentication, permissions, remote access and backup require an actual application.
 
-## Designänderungen und Versionierung
+## Design changes and versioning
 
-`tokens.json` bearbeiten, `python3 build.py` ausführen. Generiert CSS, YAML und die eigenständige Vorschau. Die Template-Dateien nicht mit generierten Adaptern verwechseln. Die GitHub-Grafik ist eine separate statische Momentaufnahme der Palette. Dateinamen mit Versionssuffix ermöglichen parallele Installationen; bei einer neuen Version auch den Namespace ändern, bevor sie auf bestehende Systeme verteilt wird.
+Edit `tokens.json` and run `python3 build.py`. This generates CSS, YAML and the self-contained preview. Keep templates distinct from generated adapters. The GitHub artwork is a separate static snapshot of the palette. Version suffixes allow parallel installations. Update the namespace for a new version before distributing it to existing systems.
 
-## Ressourcen & Weitergabe
+## Resources and redistribution
 
-Font und Bilder werden bei Bedarf durch den Browser geladen; kein laufender Agent und kein Schreibintervall. Die Größe des Pakets ist nicht gleich der dauerhaften RAM-Nutzung. Die Bilddekodierung und Schriftverarbeitung verbrauchen auf dem Endgerät vorübergehend Speicher. Lavender Night und Clear benötigen kein Artwork als Hintergrund.
+The browser loads fonts and images as needed. The library has no continuously running agent or write interval. Package size differs from persistent RAM consumption. Image decoding and font processing temporarily use memory on the client. Lavender Night and Clear do not require artwork backgrounds.
 
-Inter lokal mit mitgelieferter OFL-Lizenz (`assets/OFL.txt`). Die von Kuri bereitgestellten Bilder sind für diesen persönlichen Entwurf enthalten; überprüfen, ob eine öffentliche Weitergabe erlaubt ist. Keine Lizenz für das Artwork unterstellt. Bei einer öffentlichen oder kommerziellen Distribution Art und Namen nach Bedarf ersetzen. Keine automatische Veröffentlichung.
+Inter is bundled under the accompanying OFL license (`assets/OFL.txt`). The artwork provided by Kuri is included for this design. Verify permission for public redistribution, as no additional artwork license is implied. Replace artwork or names in a public or commercial distribution if needed. This package performs no automatic publication.
 
-## Referenzen
+## References
 
-- Home Assistant Frontend: https://www.home-assistant.io/integrations/frontend/
-- Home Assistant Themes laden: https://www.home-assistant.io/actions/frontend.reload_themes/
-- Pi-hole v6 Konfiguration: https://docs.pi-hole.net/ftldns/configfile/
-- Pi-hole Midnight-Selektoren: https://github.com/pi-hole/web/blob/master/style/themes/default-dark.css
+- Home Assistant frontend: https://www.home-assistant.io/integrations/frontend/
+- Home Assistant theme reload: https://www.home-assistant.io/actions/frontend.reload_themes/
+- Pi-hole v6 configuration: https://docs.pi-hole.net/ftldns/configfile/
+- Pi-hole Midnight selectors: https://github.com/pi-hole/web/blob/master/style/themes/default-dark.css
 - Jellyfin CSS: https://jellyfin.org/docs/general/clients/css-customization/
-- Jellyfin Theme-Variablen: https://github.com/jellyfin/jellyfin-web/blob/master/src/themes/_base/_theme.scss
+- Jellyfin theme variables: https://github.com/jellyfin/jellyfin-web/blob/master/src/themes/_base/_theme.scss
 
-Tests in der lokalen Entwicklungsumgebung prüfen die Theme-Syntax, Pfade, reproduzierbaren Build, Kontraste und Vorschau. Die Vorschau-Interaktion wurde in einem simulierten DOM getestet; ein echter Browser-Render-Test war in der Entwicklungsumgebung nicht verfügbar. Die Adapter sind bis zur Überprüfung auf den tatsächlich laufenden Versionen nicht vollständig abgenommen.
+Development environment tests cover theme syntax, paths, reproducible builds, contrast and the preview. Preview interaction was tested with a simulated DOM. An actual browser rendering test was unavailable in the test environment. See [test results](TESTS.txt). Adapters remain subject to verification against the actual running versions.

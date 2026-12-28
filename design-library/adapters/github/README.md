@@ -1,11 +1,11 @@
-# GitHub – Lavender Art
+# GitHub — Lavender Art
 
-Das bestehende GitHub-Profil bleibt eigenständig. GitHub-READMEs verwenden Markdown und lokale Grafiken, kein eigenes globales CSS.
+The existing GitHub profile remains independent. GitHub READMEs use Markdown and local graphics. Custom global CSS is outside their scope.
 
 ```markdown
 ![Mistress — Homeservers for independent homes](mistress-banner.svg)
 ```
 
-Die mitgelieferte Projektgrafik ist ein neutraler SVG-Banner ohne persönliche Angaben, Skripte und externe Ressourcen. Schriftzüge sind Vektorpfade. Sie ist eine Momentaufnahme der Palette, kein dynamischer CSS-Adapter. Bei einem Redesign auch den Banner separat aktualisieren.
+The included project graphic is a neutral SVG banner without personal information, scripts or external resources. Its lettering is rendered as vector paths. It captures the current palette as a static asset. Update the banner separately when redesigning the palette.
 
-Für eine eigenständige Webseite (z. B. GitHub Pages) lässt sich der Web-Adapter verwenden. Eine Veröffentlichung ist in diesem Paket nicht automatisiert. Private Adressen, Konfigurationen, Sicherungen und Diagnosedaten gehören nicht in öffentliche Repositories.
+For a standalone website, such as GitHub Pages, use the web adapter. This package does not automate publication. Keep private addresses, configuration, backups and diagnostic data out of public repositories.

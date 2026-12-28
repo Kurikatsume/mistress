@@ -6,7 +6,7 @@
 
 *Technology as a practice of care.*
 
-[Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Design library](design-library/README.md) · [License](LICENSE)
+[Development checkpoint](docs/DEVELOPMENT-2026-12-28.md) · [Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Design library](design-library/README.md) · [License](LICENSE)
 
 </div>
 
@@ -36,18 +36,21 @@ It is being developed in a real household, one practical problem at a time. The 
 
 These are design principles and a direction for development, not a claim that a federation or multi-household management system already exists.
 
-## What is working today
+## Development and availability
 
 **Development snapshot · 28 December 2026**
 
 | Module | Development status | Source / detail |
 | :--- | :--- | :--- |
-| Mistress Core & Health | 🟢 Local prototype running | Health, memory, systemd scheduling and status export; Linux sources still to be exported |
+| Mistress Core & Health | 🟢 Recovered local prototype | SQLite integrity and service startup reported successful on original system storage. Verify recurring runs and reboot. Linux sources still to be exported. |
 | Communication Center | 🟢 Local prototype running | Local notifications and Home Assistant message export |
-| Backup | 🟡 Implemented; verification needed | Scheduled backups and Git checkpoints; full restore and privilege-boundary review remain open |
+| Backup | 🟡 Implemented; verification needed | Scheduled SMB backup and SQLite snapshots. Restic extension prepared. Verify recent backups and independent restoration. |
 | Network 0.2 | 🟡 Local prototype; timer installed | Read-only router inventory, DNS/DHCP checks, changes and TLS pinning; first unattended run not yet verified |
 | Windows Process Center 0.4 | 🟡 Published prototype; local v0.5 not yet exported | [Process Center](windows/process-agent/Mistress-Process-Center-v0.4.ps1) · progress protocol, ETA where work size is known |
 | Home Assistant | 🟢 Local integration running | Local dashboard, themes, sensors and mobile access |
+| ServCunt OPS | 🟢 Local telemetry reported running | Collector and dashboard. Account for file writes during storage migration. |
+| Nextcloud & Paperless-ngx | 🟡 Installed; recovery pending | Previously accessible over private HTTPS. Containers stopped after external storage removal. |
+| Local AI | 🟡 Inference demonstrated | Ollama and Qwen 2.5 7B on Windows. Linux comparison and permission-controlled tools planned. |
 | Media | 🟡 Experimental customization | Local icon layer; visual and update compatibility review pending |
 | Design Library 0.1 | 🟢 Source available | [Design system](design-library/README.md) · tokens, fonts, assets and adapters |
 | Pi-hole | 🟡 Browser-only theme tested | Art / Night / Clear; experimental scoped userstyle, not a server patch |
@@ -59,9 +62,11 @@ These are design principles and a direction for development, not a claim that a 
 
 ## Current development priorities
 
-The homeserver core was recovered to its original system storage after external storage became unavailable. Personal cloud and document services previously ran but require storage recovery and restore verification. A replacement SSD migration is planned; no successful migration is claimed.
+See the [28 December development checkpoint](docs/DEVELOPMENT-2026-12-28.md) for the detailed evidence, benchmark baseline, recovery lessons and acceptance priorities.
 
-Local AI inference has been demonstrated on a Windows desktop with Ollama and Qwen 2.5 7B (32.48 generated tokens/s in one local test, not a standardized benchmark). A Linux dual-boot experiment is planned to compare performance and preserve access to Windows-only creative software. A shared model store and a permission-controlled desktop agent are proposed, not deployed.
+The homeserver core was recovered to its original system storage after external storage became unavailable. Personal cloud and document services previously ran but require storage recovery and restore verification. A replacement SSD migration is planned; The replacement-drive migration and application restore remain open.
+
+Local AI inference has been demonstrated on a Windows desktop with Ollama and Qwen 2.5 7B (32.48 generated tokens/s in one local test). A Linux dual-boot experiment is planned to compare performance and preserve access to Windows-only creative software. A shared model store and a permission-controlled desktop agent remain proposals.
 
 Security monitoring should remain lightweight and actionable. Mobile notification delivery has been tested; end-to-end security monitor deployment remains unverified.
 
@@ -89,6 +94,7 @@ The [Mistress Design Library](design-library/README.md) supplies a common palett
 - Local first — external services are deliberate choices, not runtime requirements.
 - Read before write — observe, explain and ask before security-sensitive actions.
 - Privacy by design — keep credentials, raw network reports, personal files and backups outside version control.
+- Public project documentation and commit messages use English; private operational planning is maintained separately.
 - Care and accessibility — calm interfaces, clear status, reversible changes and room for individual needs.
 - Solidarity — share what we learn, not control of each other's systems.
 

@@ -5,10 +5,12 @@
 
 *From local prototype to independent, maintainable homes.*
 
-[Home](../README.md) · [Architecture](ARCHITECTURE.md) · [Design library](../design-library/README.md)
+[Home](../README.md) · [Development checkpoint](DEVELOPMENT-2026-12-28.md) · [Architecture](ARCHITECTURE.md) · [Design library](../design-library/README.md)
 </div>
 
 Updated: **28 December 2026**. This is a living roadmap, not a release schedule. Checkboxes represent outstanding acceptance checks.
+
+The [current checkpoint](DEVELOPMENT-2026-12-28.md) records evidence and availability separately. Recovery, reliable backups and stable storage take priority over new integrations.
 
 ## 01 · Foundations and safety — current priority
 
@@ -19,6 +21,7 @@ Updated: **28 December 2026**. This is a living roadmap, not a release schedule.
 - [ ] Verify first unattended network run, logout and reboot behavior.
 - [ ] Review the router credential storage and minimize account permissions; preserve TLS pinning and fail-closed behavior.
 - [ ] Complete IPv4 mapping coverage; keep IPv6, WLAN and remote-access checks explicitly marked unknown until verified.
+- [x] Root backup interface hardening and SQLite snapshot checks reported in local development.
 - [ ] Review root backup privilege boundaries, locks and symlinks before broader distribution.
 - [ ] Perform independent restore tests and verify offline backup.
 - [ ] Complete storage consolidation with space checks and content verification; no blind deletion.
@@ -28,9 +31,10 @@ Updated: **28 December 2026**. This is a living roadmap, not a release schedule.
 
 - [x] Restore core agent state to system storage; SQLite integrity and service startup checked.
 - [ ] Verify recurring timers, power monitoring and recovery after reboot.
-- [ ] Prepare replacement SSD, verify mounts and restore cloud/document services without overwriting existing data.
+- [ ] Validate replacement SSD, USB power and sustained temperature under load. Verify UUID-based mounts, preserve rollback copies and restore cloud/document services without overwriting existing data.
 - [ ] Verify backup contents and independent restore; keep historical recovery copies until validated.
-- [ ] Deploy and verify lightweight security monitoring and mobile alerts; avoid redundant monitoring.
+- [x] Mobile notification delivery tested individually.
+- [ ] Deploy and verify lightweight security monitoring and mobile alerts. Compare resource usage, suppress duplicates and avoid redundant monitoring.
 
 ## 02 · One coherent control center — in progress
 
@@ -50,7 +54,7 @@ Updated: **28 December 2026**. This is a living roadmap, not a release schedule.
 - [ ] Local document and media organization with individual permissions.
 - [ ] Versioned and independently restorable personal data storage.
 - [ ] Accessible interfaces, user-selected themes and reduced-motion options.
-- [ ] Optional local language model with explicit access boundaries and hardware/resource checks.
+- [ ] Integrate the demonstrated local language model with explicit access boundaries and hardware/resource checks.
 - [ ] Human approval before configuration changes, deletions, privilege escalation or external data transfers.
 
 ### Local AI and desktop autonomy
@@ -66,7 +70,7 @@ Updated: **28 December 2026**. This is a living roadmap, not a release schedule.
 ### Personal data and portability
 
 - [ ] Restore private cloud and document archive; verify camera ingestion, originals, deduplication and deletion protection.
-- [ ] Verify document import and independent backups; test retrieval without the original server.
+- [ ] Verify scheduled document import, original retention, OCR and duplicate prevention; test retrieval without the original server.
 - [ ] Design encrypted portable emergency archive with documented recovery and offline access.
 - [ ] Export reviewed Process Center v0.5 and Linux sources separately; never commit live state or secrets.
 
@@ -76,7 +80,8 @@ Updated: **28 December 2026**. This is a living roadmap, not a release schedule.
 - [ ] Modular maintenance and update procedures.
 - [ ] Test installation on a second independent system.
 - [ ] Document consent-based support between households without central credentials or raw activity feeds.
-- [ ] Review artwork and third-party asset redistribution rights before any public release.
+- [ ] Review artwork and third-party asset redistribution rights before wider distribution.
+- [ ] Explore voluntary community messaging with two test nodes and ordinary smartphone access; evaluate privacy, offline delivery and network availability.
 
 ## How we decide a module is ready
 
@@ -88,4 +93,4 @@ Updated: **28 December 2026**. This is a living roadmap, not a release schedule.
 
 A green installation log alone does not establish operational reliability. Planned work is not presented as implemented.
 
-For the earlier checkpoint, see [Entwicklungsstand 26.12.2026](Entwicklungsstand-2026-12-26.md). That dated document remains a historical record.
+Development records: [26 December 2026](DEVELOPMENT-2026-12-26.md) · [28 December 2026](DEVELOPMENT-2026-12-28.md). The earlier checkpoint remains a historical record, translated into English.

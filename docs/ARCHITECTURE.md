@@ -3,7 +3,7 @@
 
 # Architecture & autonomy
 
-[Home](../README.md) · [Roadmap](ROADMAP.md)
+[Home](../README.md) · [Roadmap](ROADMAP.md) · [Development checkpoint](DEVELOPMENT-2026-12-28.md)
 </div>
 
 Mistress is a collection of local modules. Each has a bounded responsibility. It is not a single privileged process with unrestricted access to the household.
@@ -14,10 +14,11 @@ Mistress is a collection of local modules. Each has a bounded responsibility. It
 | :--- | :--- | :--- |
 | Shared knowledge | Version-controlled code, design tokens, documentation | Repository exists; source coverage incomplete |
 | Community | Exchange documentation and provide consent-based assistance | Vision |
-| Household | Raspberry Pi / Debian, containerized services, local network and backup | Development installation |
+| Household | Raspberry Pi 4 / Debian, containerized services, local network and backup | Base services reported running. Cloud and archive storage recovery pending. |
 | Observation | Health, network inventory, backups and process progress | Separate prototypes |
 | Presentation | Home Assistant dashboard, notification center, Windows process center | Partial integration |
 | Individual | Device and user preferences, local interfaces, permissions | In development |
+| Desktop compute | Local GPU inference and future approved tools | Inference demonstrated on Windows. Tool bridge planned. |
 
 ## Current and intended data flow
 
@@ -45,6 +46,12 @@ Solid lines describe existing arrangements or conceptual local relationships. Do
 - Home Assistant should receive only the minimal non-sensitive summary, with an explicit stale/unknown state. Network summary integration is planned, not installed.
 - Windows task progress is separate from network management and firewall control; a process counter alone cannot determine remaining work.
 - Git is for reviewed source, synthetic configuration templates and documentation. It is neither the credential store nor a full data backup.
+
+## Storage and recovery boundaries
+
+The development installation encountered an external storage interruption. Core state was recovered to SD storage and dependent cloud containers remained stopped. The replacement SSD must be validated before migration. Keep all existing recovery copies until the database and application data are independently restorable.
+
+Optional storage should have explicit mount and identity checks. Treat missing storage as a visible unavailable state. Keep temporary telemetry in RAM where appropriate and retain historical records at bounded intervals. Local monitoring must remain useful when optional services are unavailable, with safe restart behavior and measurable overhead. See the [recovery assessment](DEVELOPMENT-2026-12-28.md#reliability-lessons-from-storage-recovery).
 
 ## Proposed desktop AI layer
 
