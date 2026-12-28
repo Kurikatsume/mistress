@@ -38,7 +38,7 @@ These are design principles and a direction for development, not a claim that a 
 
 ## What is working today
 
-**Development snapshot · 26 December 2026**
+**Development snapshot · 28 December 2026**
 
 | Module | Development status | Source / detail |
 | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ These are design principles and a direction for development, not a claim that a 
 | Communication Center | 🟢 Local prototype running | Local notifications and Home Assistant message export |
 | Backup | 🟡 Implemented; verification needed | Scheduled backups and Git checkpoints; full restore and privilege-boundary review remain open |
 | Network 0.2 | 🟡 Local prototype; timer installed | Read-only router inventory, DNS/DHCP checks, changes and TLS pinning; first unattended run not yet verified |
-| Windows Process Center 0.4 | 🟡 Working prototype | [Process Center](windows/process-agent/Mistress-Process-Center-v0.4.ps1) · progress protocol, ETA where work size is known |
+| Windows Process Center 0.4 | 🟡 Published prototype; local v0.5 not yet exported | [Process Center](windows/process-agent/Mistress-Process-Center-v0.4.ps1) · progress protocol, ETA where work size is known |
 | Home Assistant | 🟢 Local integration running | Local dashboard, themes, sensors and mobile access |
 | Media | 🟡 Experimental customization | Local icon layer; visual and update compatibility review pending |
 | Design Library 0.1 | 🟢 Source available | [Design system](design-library/README.md) · tokens, fonts, assets and adapters |
@@ -56,6 +56,14 @@ These are design principles and a direction for development, not a claim that a 
 🟢 Working or present as indicated · 🟡 Prototype, partial coverage or verification pending · ⚪ Planned
 
 **Important:** a module running on the development homeserver does not mean its complete installer or source is available here yet. This repository is a development checkpoint, not a turnkey distribution or a complete system backup.
+
+## Current development priorities
+
+The homeserver core was recovered to its original system storage after external storage became unavailable. Personal cloud and document services previously ran but require storage recovery and restore verification. A replacement SSD migration is planned; no successful migration is claimed.
+
+Local AI inference has been demonstrated on a Windows desktop with Ollama and Qwen 2.5 7B (32.48 generated tokens/s in one local test, not a standardized benchmark). A Linux dual-boot experiment is planned to compare performance and preserve access to Windows-only creative software. A shared model store and a permission-controlled desktop agent are proposed, not deployed.
+
+Security monitoring should remain lightweight and actionable. Mobile notification delivery has been tested; end-to-end security monitor deployment remains unverified.
 
 ## Lavender Art · a shared visual language
 
