@@ -6,7 +6,7 @@
 
 *Technology as a practice of care.*
 
-[Development checkpoint](docs/DEVELOPMENT-2026-12-28.md) · [Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Design library](design-library/README.md) · [License](LICENSE)
+[Development checkpoint](docs/DEVELOPMENT-2026-12-28.md) · [Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Philosophy](docs/PHILOSOPHY.md) · [Design library](design-library/README.md) · [License](LICENSE)
 
 </div>
 
@@ -35,6 +35,16 @@ It is being developed in a real household, one practical problem at a time. The 
 | **Individual** | Each person chooses their own interface, accessibility preferences, alerts and level of automation. |
 
 These are design principles and a direction for development, not a claim that a federation or multi-household management system already exists.
+
+## AI, autonomy and the right to opt out
+
+Intelligence should expand human agency, not become a prerequisite for it. Dependence on AI is a societal question as well as an individual one: automated decision-making and concentration of compute, data and power can affect even those who choose not to use AI.
+
+Mistress therefore treats AI as an optional layer over reliable, understandable infrastructure. Essential home functions retain non-AI and, wherever feasible, physical fallback paths. Local processing is preferred; external models require deliberate consent, and autonomous actions have clearly bounded permissions.
+
+> Every intelligent function must have a manual fallback. The human must remain in control.
+
+The [Mistress Philosophy and Design Standards](docs/PHILOSOPHY.md) define eleven standards (M-01–M-11) and acceptance criteria for manual control, privacy, local-first processing, resilience, portability, transparent automation, sustainable computing and voluntary participation. These are design requirements, not a claim of full present-day compliance.
 
 ## Development and availability
 
