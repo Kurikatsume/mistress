@@ -8,7 +8,7 @@
 [Home](../README.md) · [Architecture](ARCHITECTURE.md) · [Design library](../design-library/README.md)
 </div>
 
-Updated: **26 December 2026**. This is a living roadmap, not a release schedule. Checkboxes represent outstanding acceptance checks.
+Updated: **28 December 2026**. This is a living roadmap, not a release schedule. Checkboxes represent outstanding acceptance checks.
 
 ## 01 · Foundations and safety — current priority
 
@@ -23,6 +23,14 @@ Updated: **26 December 2026**. This is a living roadmap, not a release schedule.
 - [ ] Perform independent restore tests and verify offline backup.
 - [ ] Complete storage consolidation with space checks and content verification; no blind deletion.
 - [ ] Export and review Linux module sources, installers and service definitions before committing them. Exclude runtime secrets and inventory.
+
+### Recovery and resilience
+
+- [x] Restore core agent state to system storage; SQLite integrity and service startup checked.
+- [ ] Verify recurring timers, power monitoring and recovery after reboot.
+- [ ] Prepare replacement SSD, verify mounts and restore cloud/document services without overwriting existing data.
+- [ ] Verify backup contents and independent restore; keep historical recovery copies until validated.
+- [ ] Deploy and verify lightweight security monitoring and mobile alerts; avoid redundant monitoring.
 
 ## 02 · One coherent control center — in progress
 
@@ -44,6 +52,23 @@ Updated: **26 December 2026**. This is a living roadmap, not a release schedule.
 - [ ] Accessible interfaces, user-selected themes and reduced-motion options.
 - [ ] Optional local language model with explicit access boundaries and hardware/resource checks.
 - [ ] Human approval before configuration changes, deletions, privilege escalation or external data transfers.
+
+### Local AI and desktop autonomy
+
+- [x] Install Ollama and test Qwen 2.5 7B locally on Windows.
+- [ ] Verify customized assistant model and persistent local-only configuration.
+- [ ] Test Kubuntu LTS live USB; inventory disks, verify backups and preserve Windows before partitioning.
+- [ ] Compare identical Windows/Linux inference workloads, context size, GPU offload and memory use.
+- [ ] Evaluate shared model storage with safe NTFS mounting, permissions and full Windows shutdown.
+- [ ] Prototype a model-independent desktop bridge with read-only allowlisted tools first; require explicit approval for writes, deletions and external transfers.
+- [ ] Keep local inference endpoint private; no public port exposure.
+
+### Personal data and portability
+
+- [ ] Restore private cloud and document archive; verify camera ingestion, originals, deduplication and deletion protection.
+- [ ] Verify document import and independent backups; test retrieval without the original server.
+- [ ] Design encrypted portable emergency archive with documented recovery and offline access.
+- [ ] Export reviewed Process Center v0.5 and Linux sources separately; never commit live state or secrets.
 
 ## 04 · Independent homes, shared knowledge — vision
 
