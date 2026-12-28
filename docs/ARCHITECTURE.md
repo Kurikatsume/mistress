@@ -46,6 +46,14 @@ Solid lines describe existing arrangements or conceptual local relationships. Do
 - Windows task progress is separate from network management and firewall control; a process counter alone cannot determine remaining work.
 - Git is for reviewed source, synthetic configuration templates and documentation. It is neither the credential store nor a full data backup.
 
+## Proposed desktop AI layer
+
+The always-on household server and the GPU-equipped desktop have distinct roles. Local inference on the desktop has been demonstrated; the desktop tool bridge is not yet implemented. Windows and Linux may be used in dual boot, with separate runtime installations and an optional shared model store. Shared state requires explicit compatibility and backup checks.
+
+The proposed bridge exposes narrowly scoped, validated read-only operations first. A model's system prompt is not a security boundary: enforce permissions outside the model, require approval for mutations and external transfers, and keep audit records local. External models are optional and receive only explicitly approved data. Do not expose the inference API publicly.
+
+Active service data should reside on a reliable Linux filesystem with verified mounts and independent backups. Portable encrypted exports are a separate recovery layer, not a substitute for application-consistent database backups. Storage failure must not silently redirect writes to an empty mount point.
+
 ## Design as infrastructure
 
 Lavender Art uses the shared [design tokens](../design-library/tokens.json), local fonts and locally stored artwork. Art, Night and Clear are interchangeable presentation choices. Themes never grant permissions or modify device state.
