@@ -3,7 +3,7 @@
 
 # Architecture & autonomy
 
-[Home](../README.md) · [Roadmap](ROADMAP.md) · [Development checkpoint](DEVELOPMENT-2026-12-28.md)
+[Home](../README.md) · [Roadmap](ROADMAP.md) · [Development checkpoint](DEVELOPMENT-2026-12-29.md)
 </div>
 
 Mistress is a collection of local modules. Each has a bounded responsibility. It is not a single privileged process with unrestricted access to the household.
@@ -18,7 +18,7 @@ Mistress is a collection of local modules. Each has a bounded responsibility. It
 | Observation | Health, network inventory, backups and process progress | Separate prototypes |
 | Presentation | Home Assistant dashboard, notification center, Windows process center | Partial integration |
 | Individual | Device and user preferences, local interfaces, permissions | In development |
-| Desktop compute | Local GPU inference and future approved tools | Inference demonstrated on Windows. Tool bridge planned. |
+| Desktop compute | Local voice, search, optional inference and approved actions | Windows inference demonstrated. The 0.6 upgrade is in Git. Live integration tests remain open. |
 
 ## Current and intended data flow
 
@@ -33,9 +33,15 @@ flowchart TD
     N -. "sanitized summary — planned" .-> D
     D --> U["Individual interface"]
     P --> U
+    U --> V["Windows desktop · 0.6 upgrade"]
+    V --> R["Local intent router"]
+    R --> K["Selected knowledge and optional local model"]
+    R --> A1["Allowlisted actions"]
+    A1 --> L["Approved lights and programs"]
+    V <-->|"Optional status and speech stop"| D
 ```
 
-Solid lines describe existing arrangements or conceptual local relationships. Dotted connections describe intended boundaries or planned integration; they are not claims of a deployed synchronization system.
+Solid lines show reported local relationships or paths implemented in source. Dotted lines indicate planned integrations or sharing boundaries. The desktop paths still need live acceptance.
 
 ## Trust boundaries
 
@@ -53,11 +59,16 @@ The development installation encountered an external storage interruption. Core 
 
 Optional storage should have explicit mount and identity checks. Treat missing storage as a visible unavailable state. Keep temporary telemetry in RAM where appropriate and retain historical records at bounded intervals. Local monitoring must remain useful when optional services are unavailable, with safe restart behavior and measurable overhead. See the [recovery assessment](DEVELOPMENT-2026-12-28.md#reliability-lessons-from-storage-recovery).
 
-## Proposed desktop AI layer
+## Windows desktop and optional AI
 
-The always-on household server and the GPU-equipped desktop have distinct roles. Local inference on the desktop has been demonstrated; the desktop tool bridge is not yet implemented. Windows and Linux may be used in dual boot, with separate runtime installations and an optional shared model store. Shared state requires explicit compatibility and backup checks.
+The Raspberry Pi supplies always-on services. The Windows desktop provides the [0.6 upgrade](DEVELOPMENT-2026-12-29.md#mistress-06--ambient-intelligence) on demand. DNS, manual lights and basic home automation must remain usable with the desktop off.
 
-The proposed bridge exposes narrowly scoped, validated read-only operations first. A model's system prompt is not a security boundary: enforce permissions outside the model, require approval for mutations and external transfers, and keep audit records local. External models are optional and receive only explicitly approved data. Do not expose the inference API publicly.
+- **Voice.** The microphone starts off. After opt-in, local Vosk processes a bounded stream in memory. “Computer” activates recognition for anyone within earshot. Personal voice use requires additional session consent.
+- **Actions.** The router separates direct commands from model requests. The [action engine](../windows/mistress/App/action_engine.py) checks approved light entities and program hashes. It checks light state after a command and reports unconfirmed results. The model has no authority to run shell commands or control devices.
+- **Knowledge.** [Search and memory](KNOWLEDGE-MEMORY.md) use separate private and public stores. Profiles select sources. Explicit reasoning can use local Whisper and on-demand Ollama. External inference requires separate, per-request approval outside the voice listener.
+- **Home Assistant.** The optional [bridge](../windows/mistress/App/ha_bridge.py) sends generic status and reads a speech-stop button. It cannot turn on the microphone. The last status can outlive a disconnected desktop. Keep the inference API private.
+
+A Linux live-USB comparison and shared model storage remain proposals. Verify backups, filesystem access and compatible runtimes before selecting a permanent layout.
 
 Active service data should reside on a reliable Linux filesystem with verified mounts and independent backups. Portable encrypted exports are a separate recovery layer, not a substitute for application-consistent database backups. Storage failure must not silently redirect writes to an empty mount point.
 

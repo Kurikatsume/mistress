@@ -48,37 +48,61 @@ The [Mistress Philosophy and Design Standards](docs/PHILOSOPHY.md) define eleven
 
 ## Development and availability
 
-**Development snapshot · 29 December 2026**
+**29 December 2026** · [26 Dec · First inventory](docs/DEVELOPMENT-2026-12-26.md) → [28 Dec · Storage recovery](docs/DEVELOPMENT-2026-12-28.md) → [29 Dec · Backup and desktop progress](docs/DEVELOPMENT-2026-12-29.md)
+
+🟢 Last reported working or source present as described · 🟡 Partial or awaiting verification · 🟠 Recovery required · ⚪ Planned
+
+This snapshot combines development reports and source checks. Linux versions refer to the first inventory. A local installation can be ahead of Git. The repository does not contain a full homeserver installer or a backup of household data.
+
+### Homeserver and monitoring
 
 | Module | Development status | Source / detail |
 | :--- | :--- | :--- |
-| Mistress Core & Health | 🟢 Recovered local prototype | SQLite integrity and service startup reported successful on original system storage. Verify recurring runs and reboot. Linux sources still to be exported. |
-| Communication Center | 🟢 Local prototype running | Local notifications and Home Assistant message export |
-| Backup | 🟡 Implemented; verification needed | Scheduled SMB backup and SQLite snapshots. Restic extension prepared. Verify recent backups and independent restoration. |
-| Network 0.2 | 🟡 Local prototype; timer installed | Read-only router inventory, DNS/DHCP checks, changes and TLS pinning; first unattended run not yet verified |
-| Windows Process Center 0.4 | 🟡 Published prototype; local v0.5 not yet exported | [Process Center](windows/process-agent/Mistress-Process-Center-v0.4.ps1) · progress protocol, ETA where work size is known |
-| Home Assistant | 🟢 Local integration running | Local dashboard, themes, sensors and mobile access |
-| ServCunt OPS | 🟢 Local telemetry reported running | Collector and dashboard. Account for file writes during storage migration. |
-| Nextcloud & Paperless-ngx | 🟡 Installed; recovery pending | Previously accessible over private HTTPS. Containers stopped after external storage removal. |
-| Local AI / Mistress 0.6 | 🟡 Source available; live acceptance pending | [Ambient Intelligence](windows/mistress/README.txt) · local voice, knowledge and memory, explicit permissions, on-demand Ollama, optional Home Assistant bridge. 115 automated tests passed; live Windows acceptance pending. |
-| Media | 🟡 Experimental customization | Local icon layer; visual and update compatibility review pending |
-| Design Library 0.1 | 🟢 Source available | [Design system](design-library/README.md) · tokens, fonts, assets and adapters |
-| Pi-hole | 🟡 Browser-only theme tested | Art / Night / Clear; experimental scoped userstyle, not a server patch |
-| Jellyfin | 🟡 Adapter prepared | Custom CSS; live testing remains open |
+| Mistress Core & Health 1.4.1 | 🟢 Recovered on system storage | SQLite integrity and service startup passed locally. Check recurring runs after reboot. Linux source export pending. |
+| Analytics 1.4.0 | 🟢 Local history | Descriptive 24-hour statistics. Recheck history after recovery. |
+| Communication Center 1.4.1 | 🟢 Local prototype | Notifications and message export to Home Assistant. |
+| Home Assistant & Matter | 🟢 Local integration | Dashboard, themes, sensors and mobile access. HA Export 1.3.2 supplies read-only JSON with freshness checks. |
+| Pi-hole & Unbound | 🟢 DNS services | Both reported running after recovery. Snowflake also ran separately. Browser themes are independent of DNS. |
+| ServCunt OPS 1.0 | 🟢 Local telemetry | Collector and dashboard. Pause this writer before moving Home Assistant data. |
+| Network 0.2 | 🟡 Partial coverage | Read-only inventory, DNS/DHCP, changes and TLS pinning. [Confirm the 30-minute timer after recovery](docs/DEVELOPMENT-2026-12-29.md#homeserver-and-storage). |
+| Security Lite | 🟡 Prepared | Mobile push worked in isolation. Alert deduplication and end-to-end operation remain open. |
 
-🟢 Working or present as indicated · 🟡 Prototype, partial coverage or verification pending · ⚪ Planned
+### Backup and personal data
 
-**Important:** a module running on the development homeserver does not mean its complete installer or source is available here yet. This repository is a development checkpoint, not a turnkey distribution or a complete system backup.
+| Module | Development status | Source / detail |
+| :--- | :--- | :--- |
+| Raspberry Pi Backup 1.3.3 | 🟡 Successful run reported | SMB archive check and both SQLite snapshots passed after reconnection. Verify the next scheduled run, Restic coverage and an independent restore. |
+| Windows Backup 0.2 | 🟡 Installer prepared separately | [Versioned Restic design](docs/BACKUP-02.md) · selected daily and broader monthly backups. Windows, VSS and both restore targets await testing. |
+| Migration Auditor | 🟡 Audit complete | Resumable copy tool with SHA-256 verification prepared locally. Remaining files and independent copies still need verification. |
+| Nextcloud & Paperless-ngx | 🟠 Recovery required | Previously available over private HTTPS. Seven containers stopped after disk removal. Restore storage and databases before starting them. |
+| Document import | 🟡 Importer prepared | Check scheduled ingestion, OCR, duplicate prevention and original retention after recovery. |
+| Camera archive | 🟡 Transfer tested | A test photo survived deletion on the phone. Confirm the active transfer path and restore an independent copy. |
+
+### Windows and local AI
+
+| Module | Development status | Source / detail |
+| :--- | :--- | :--- |
+| Windows Process Center | 🟡 0.4 in Git, 0.5 local | [Process Agent 0.1 and Process Center 0.4](windows/process-agent/) · task progress, SHA-256 comparison and ETA for measurable work. The 0.5 source export is pending. |
+| Git self-backup | 🟡 Source checkpoint present | [Separate branch](https://github.com/Kurikatsume/mistress/tree/windows-self-backup) for selected scripts. Verify the scheduled trigger and recovery separately. |
+| Local inference | 🟢 Windows baseline | [Ollama and Qwen 2.5 7B](docs/DEVELOPMENT-2026-12-28.md#local-ai-baseline-and-next-experiment) · 32.48 generated tokens/s in one run with a 4,096-token context. |
+| Knowledge & Memory | 🟡 Source available | [Local search](docs/KNOWLEDGE-MEMORY.md), separate public and private stores, optional Kiwix archives, profiles and [Context Engine 0.4](windows/mistress/App/context_engine.py). |
+| Actions 0.5 & Usability 0.5.1 | 🟡 Source available | [Allowlisted actions](windows/mistress/App/action_engine.py), light state checks, approved programs, speech stop and selectable Whisper models. |
+| Mistress 0.6 · Ambient Intelligence | 🟡 Upgrade available | [Upgrade from 0.5.1](windows/mistress/README.txt) · opt-in “Computer”, on-demand Ollama and optional Home Assistant bridge. 115 automated tests passed. Live acceptance pending. |
+
+### Design and media
+
+| Module | Development status | Source / detail |
+| :--- | :--- | :--- |
+| Design Library 0.1 | 🟢 Source available | [Design system](design-library/README.md) · local fonts, artwork, tokens and independent adapters. |
+| Home Assistant Media 0.4 | 🟡 Experimental | Eight root icons. Check rendering, navigation and compatibility after updates. |
+| Pi-hole themes | 🟡 Browser preview tested | [Art, Night and Clear](design-library/README.md#pi-hole-6--test-in-the-browser) run in a scoped browser profile. The [Design Agent 0.4 source](https://github.com/Kurikatsume/mistress/tree/design/pi-hole-agent-v0.4/design-library/agent) includes a banner layout. Server configuration stays unchanged. |
+| Jellyfin | 🟡 Adapter prepared | Service reported running. [Custom CSS](design-library/adapters/jellyfin/lavender-night.css) still needs a live web client test. |
 
 ## Current development priorities
 
-See the [28 December development checkpoint](docs/DEVELOPMENT-2026-12-28.md) for the detailed evidence, benchmark baseline, recovery lessons and acceptance priorities.
-
-The homeserver core was recovered to its original system storage after external storage became unavailable. Personal cloud and document services previously ran but require storage recovery and restore verification. A replacement SSD migration is planned; The replacement-drive migration and application restore remain open.
-
-Local AI inference has been demonstrated on a Windows desktop with Ollama and Qwen 2.5 7B (32.48 generated tokens/s in one local test). A Linux dual-boot experiment is planned to compare performance and preserve access to Windows-only creative software. A shared model store remains a proposal. Mistress 0.6 now includes permission-controlled local actions and an opt-in local voice listener, with real-device acceptance still pending.
-
-Security monitoring should remain lightweight and actionable. Mobile notification delivery has been tested; end-to-end security monitor deployment remains unverified.
+1. **Prove recovery.** Check the next unattended backup and restore selected files and both databases to a separate location. Keep existing copies until the restored data can be read.
+2. **Bring storage-dependent services back.** Verify the replacement SSD, mounts, power and temperature under load. Recover Nextcloud and Paperless-ngx and test one complete import.
+3. **Test Mistress 0.6 on Windows.** Follow the [acceptance sequence](docs/DEVELOPMENT-2026-12-29.md#windows-acceptance) for microphone control, deterministic actions, local inference and rollback.
 
 ## Lavender Art · a shared visual language
 
