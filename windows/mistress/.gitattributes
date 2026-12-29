@@ -1,0 +1,2 @@
+# PAYLOAD06.json checks the exact distributed bytes, including line endings.
+App/*.py text eol=lf
