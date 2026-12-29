@@ -32,10 +32,25 @@ print('Build deterministic')
 for name in ['pi-hole','jellyfin']:
     css=(ROOT/f'adapters/{name}/lavender-night.css').read_text()
     assert not re.search(r'@import|url\s*\(',css,re.I)
-art=(ROOT/'adapters/pi-hole/lavender-art.css').read_text()
-assert all(u.startswith('data:image/webp;base64,') for u in re.findall(r'url\("([^"]+)"\)',art))
-assert not re.search(r'@import|https?://',art)
-print('Service CSS: no external asset references; optional Pi-hole artwork embedded')
+# The Windows agent pins UTF-8 input after normalizing CRLF to LF.
+agent=(ROOT/'agent/Mistress-PiHole-Agent.ps1').read_text(encoding='utf-8')
+pins=dict(re.findall(r"^  (\w+)='([0-9a-f]{64})'$",agent,re.M))
+pi=ROOT/'adapters/pi-hole'
+inputs={mode:pi/f'lavender-{mode.lower()}.css' for mode in ('Art','Night','Clear')}
+inputs.update(Test=ROOT/'agent/dashboard.html',Patch=ROOT/'agent/patch.css')
+for key,path in inputs.items():
+    data=path.read_text(encoding='utf-8').encode('utf-8')
+    assert hashlib.sha256(data).hexdigest()==pins[key],f'Check Design Agent input: {key}'
+art=inputs['Art'].read_text()
+images=re.findall(r'url\("data:image/webp;base64,[A-Za-z0-9+/=]+"\)',art)
+assert len(images)==2
+banner=inputs['Patch'].read_text().replace('__WIDE__',images[0]).replace('__HIGH__',images[1])
+assert (pi/'lavender-art-bildband.css').read_text()==inputs['Night'].read_text()+'\n'+banner
+for path in pi.glob('lavender-*.css'):
+    css=path.read_text()
+    assert not re.search(r'@import|https?://',css,re.I)
+    assert all(u.startswith('data:image/webp;base64,') for u in re.findall(r'url\("([^"]+)"\)',css))
+print('Pi-hole: five agent inputs match, embedded banner matches the Firefox fallback')
 for url in re.findall(r'url\("([^"]+)"\)',(ROOT/'adapters/web/mistress.css').read_text()):
     assert (ROOT/'adapters/web'/url).is_file(),url
 print('Web CSS: all relative asset paths resolve')
@@ -103,7 +118,8 @@ with sync_playwright() as pw:
     requests=[];errors=[]
     page.on('request',lambda r:requests.append(r.url) if r.url.startswith(('http:','https:')) else None)
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto((ROOT/'Vorschau.html').as_uri())
+    # Render the standalone page directly. Managed Chromium can disable file URLs.
+    page.set_content(page_source)
     page.evaluate('document.fonts.ready')
     page.screenshot(path='/tmp/mdl-desktop.png',full_page=True)
     for width in [1366,800,390]:
@@ -117,6 +133,18 @@ with sync_playwright() as pw:
                 assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+1'),(width,theme,app)
     page.select_option('#theme','art');page.locator('.tab').nth(1).click()
     page.screenshot(path='/tmp/mdl-mobile.png',full_page=True)
+    # Exercise the same six fixture probes in Chromium. Firefox remains a separate target.
+    fixture=inputs['Test'].read_text(encoding='utf-8')
+    for style in ('art','art-bildband','night','clear'):
+        css=(pi/f'lavender-{style}.css').read_text(encoding='utf-8')
+        for w,h,size in [(1280,800,'breit'),(390,844,'hoch')]:
+            page.goto('about:blank')
+            page.set_viewport_size({'width':w,'height':h})
+            markup=fixture.replace('__THEME__',style.split('-')[0].title()).replace('__SIZE__',size)
+            page.set_content(markup.replace('</head>','<style>'+css+'</style></head>'))
+            marks=page.locator('#probe span').evaluate_all("spans=>spans.map(s=>getComputedStyle(s).backgroundColor)")
+            assert marks==['rgb(20, 218, 88)']*6,(style,size,marks)
+    print('Pi-hole fixture: six probes passed for four layouts at two viewport sizes.')
     assert not requests,requests
     assert not errors,errors
     browser.close()

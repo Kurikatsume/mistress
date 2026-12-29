@@ -1,9 +1,11 @@
-Build OK: 0.1.0
-Preview: 5 application switches and 3 theme switches tested in DOM double.
+Design Library 0.1.0 · 29 December 2026 · Linux / Chromium
 Contrast: 21 combinations >= 4.5:1
 HA: 3 distinct YAML themes valid
 Build deterministic
-Service CSS: no external asset references; optional Pi-hole artwork embedded
+Pi-hole: five agent inputs match, embedded banner matches the Firefox fallback
 Web CSS: all relative asset paths resolve
 Installer: dry-run, install, idempotency, conflict protection and removal tested
-Browser rendering test not run: set CHROMIUM_BIN to a working Chromium executable.
+Preview: 5 application switches and 3 theme switches tested in DOM double.
+Pi-hole fixture: six probes passed for four layouts at two viewport sizes.
+Preview: 45 app/theme/viewport states, no horizontal overflow, no HTTP(S) requests, no JS errors.
+Windows Firefox, the agent's image visibility heuristic and live applications were not tested in this run.

@@ -1,0 +1,34 @@
+/* Dashboard with KPI cards only. Give the painting a visible, non-interactive area. */
+html body .content-wrapper:has(.small-box) {
+  background-image: linear-gradient(160deg, #21172e, #090710 58%) !important;
+  background-attachment: scroll !important;
+  padding-top: 15px !important;
+}
+html body .content-wrapper:has(.small-box)::before {
+  content: "" !important;
+  display: block !important;
+  position: static !important;
+  pointer-events: none !important;
+  margin: 0 15px !important;
+  width: auto !important;
+  height: clamp(110px, 12vw, 174px) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 0 0 1px #e0caff45 !important;
+  background-color: #241b32 !important;
+  background-image: linear-gradient(90deg, #1a0d2450, #160f2005), __WIDE__ !important;
+  background-position: 64% 52% !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+@media (orientation: portrait) {
+  html body .content-wrapper:has(.small-box)::before {
+    background-image: linear-gradient(90deg, #1a0d2440, #160f2000), __HIGH__ !important;
+    background-position: 63% 53% !important;
+  }
+}
+@media (max-width: 760px) {
+  html body .content-wrapper:has(.small-box)::before { margin: 0 10px !important; height: 126px !important; }
+}
+@media print, (forced-colors: active) {
+  html body .content-wrapper:has(.small-box)::before { display:none !important; }
+}

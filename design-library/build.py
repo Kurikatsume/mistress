@@ -69,6 +69,12 @@ html body .content-wrapper {{
 pi_art += '\n.content-wrapper .box, .content-wrapper .small-box { background-color: rgba(22,16,32,.88) !important; }\n'
 pi_art += '\nhtml body .content-wrapper { background-color: transparent !important; }\n'
 write('adapters/pi-hole/lavender-art.css',pi_art)
+# Match the Design Agent's fallback with opaque cards and a separate art banner.
+banner=(ROOT/'agent/patch.css').read_text(encoding='utf-8')
+for slot,asset in [('__WIDE__','art-wide.webp'),('__HIGH__','art-portrait.webp')]:
+    banner=banner.replace(slot, f'url("data:image/webp;base64,{b64(asset)}")')
+write('adapters/pi-hole/lavender-art-bildband.css',
+      (ROOT/'adapters/pi-hole/lavender-night.css').read_text()+'\n'+banner)
 write('adapters/pi-hole/lavender-clear.css', (ROOT/'adapters/pi-hole/lavender-night.css').read_text() + '\n:root { --m-obsidian: #000000 !important; --m-surface: #111111 !important; --m-header: #111111 !important; --m-border: #b5abc6 !important; --m-muted: #d8d0e5 !important; }\n')
 preview=(ROOT/'templates/preview.html').read_text()
 for old,new in {'/*__TOKENS__*/':base,'__FONT__':b64('Inter.woff2'),'__ART__':b64('art-wide.webp'),'__PORTRAIT__':b64('art-portrait.webp'),'__FONT_LICENSE__':html.escape((ROOT/'assets/OFL.txt').read_text())}.items():preview=preview.replace(old,new)

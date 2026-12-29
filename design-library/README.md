@@ -31,12 +31,12 @@ Open `Vorschau.html` in a local browser. Switch between applications and the thr
 
 ## Modules and development status
 
-**Development note · 26 December 2026.** Earlier Lavender Art themes were already active in Home Assistant on the development system. The Pi-hole browser agent tested all three variants in a separate preview. This did not establish readiness for a server-side patch. The versioned adapters may differ from locally developed scripts. See the [roadmap](../docs/ROADMAP.md).
+**Development note · 29 December 2026.** Earlier Lavender themes were reported active in Home Assistant. The [Pi-hole Design Agent 0.4](agent/README.md) and its banner fallback are now included. Browser previews use synthetic examples. Each live adapter still needs checking against the target application. See the [roadmap](../docs/ROADMAP.md).
 
 | Module | Included | Status |
 | --- | --- | --- |
 | Home Assistant | 3 YAML themes, local fonts and artwork | Configuration prepared. Verify on the target system. |
-| Pi-hole 6 | `adapters/pi-hole/lavender-night.css` and optional variants | Experimental browser userstyles. Test against the target container version. |
+| Pi-hole 6 | [Design Agent 0.4](agent/README.md), Night, Clear and two Art layouts | Scoped browser userstyles. Test against the target web interface. |
 | Jellyfin | `adapters/jellyfin/lavender-night.css` | Custom CSS for Jellyfin Web. Target version test pending. |
 | GitHub | Neutral Mistress SVG and Markdown instructions | Static banner. Existing profile remains independent. |
 | Web / document archive | `adapters/web/mistress.css` | Reusable presentation components. No document store or backend. |
@@ -70,6 +70,8 @@ To use the custom font and mobile artwork, add `/local/mistress-design-v01/fonts
 Individual lights may still display their actual light color. Native Home Assistant cards vary. Theme variables do not change physical lighting.
 
 ## Pi-hole 6 — test in the browser
+
+Start with the [offline Firefox check on Windows](agent/README.md#run-locally) to compare the three profiles using example data. The [Art banner](adapters/pi-hole/lavender-art-bildband.css) moves the artwork above opaque cards when a full background obscures the layout.
 
 The documented Pi-hole 6 configuration interface offers predefined themes. The library supplies an **optional browser-local userstyle**, with no Docker mount or server patch. Start by selecting Midnight/Deep Midnight in Pi-hole so that unchanged elements remain dark. In Firefox, open Developer Tools → Style Editor and create a stylesheet. Paste the contents of `adapters/pi-hole/lavender-night.css`. Alternatively, use `adapters/pi-hole/lavender-art.css` with embedded backgrounds and no external image sources. Reload the page to undo this temporary test. An optional persistent userstyle extension scoped to the precise local Pi-hole admin URL requires additional browser permissions.
 
@@ -112,4 +114,4 @@ Inter is bundled under the accompanying OFL license (`assets/OFL.txt`). The artw
 - Jellyfin CSS: https://jellyfin.org/docs/general/clients/css-customization/
 - Jellyfin theme variables: https://github.com/jellyfin/jellyfin-web/blob/master/src/themes/_base/_theme.scss
 
-Development environment tests cover theme syntax, paths, reproducible builds, contrast and the preview. Preview interaction was tested with a simulated DOM. An actual browser rendering test was unavailable in the test environment. See [test results](TESTS.txt). Adapters remain subject to verification against the actual running versions.
+Run `python3 test.py` with PyYAML, lxml and Node.js available. The optional browser checks use Playwright and the Chromium executable supplied in `CHROMIUM_BIN`. They exercise 45 preview states and eight Pi-hole sample layouts. See the [test results](TESTS.txt). The Windows Firefox agent and the live services have separate acceptance checks.
