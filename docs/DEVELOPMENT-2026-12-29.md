@@ -2,6 +2,32 @@
 
 [Project home](../README.md) · [Roadmap](ROADMAP.md) · [Architecture](ARCHITECTURE.md)
 
+## Latest operational checkpoint — 29 December, evening
+
+This supersedes earlier pending-status descriptions on this page. The following distinguishes local development artifacts, reported target-system results and outstanding acceptance tests. It is not a live health dashboard.
+
+| Area | Evidence and current status |
+| --- | --- |
+| Raspberry Pi backup | A manual run successfully transferred a roughly 110 MiB archive over encrypted SMB to Windows following reconnection and repair of the snapshot path for system storage. A deep read on Windows consumed the complete archive, checked six SQLite images, and matched the sidecar SHA-256. Daily schedule configured for 18:00 local time. No isolated application restore or subsequent unattended run confirmed. |
+| Windows Backup Manager 0.3 | Local package with encrypted, versioned Restic repositories, daily selected-work backup and broader weekly offline backup (Sunday 18:00). The operator reported Restic 0.20.0 installed, both synthetic SHA-256 restore probes passed and the scheduler created. First daily backup was in preflight; first complete real-data snapshot and weekly job remain unconfirmed. |
+| Offline backup | External drive remains BitLocker-protected, manual unlock required. Repository identity checks and periodic retry are designed to handle an absent/locked drive. No BitLocker password stored; previous backup retained. First weekly snapshot may exceed available space; do not delete the previous copy to force it. |
+| Migration | Audit finished; local resolver plan covers remaining files, content verification and cases needing a second physical copy. No full rescue/independent restore confirmed. |
+| Reliable Voice 0.7 | Local upgrade: German Whisper model selection, device vocabulary, authenticated HA connection and LLM-independent permitted commands. 129 automated tests recorded. Latest Windows installation manifest reported UI 0.7, not 0.8. |
+| Home Assistant Native 0.8 | Local upgrade prepared, 143 automated tests recorded. Design uses HA as the source of truth for Assist-exposed devices, areas, aliases and supported actions; local Conversation agent, no Ollama fallback for device commands. No real device action or installed 0.8 manifest verified. |
+| System Auditor 0.1 | Read-only cross-platform diagnostics, human-readable traffic-light report plus JSON, 33 automated fixture/unit tests recorded. Windows operator ran basic, authenticated HA read and deep archive checks. HA API and built-in conversation agent were reachable; Whisper base/medium model files present. Linux live audit, GPU/resource gaps, and full restore verification remain open. |
+| Smart home reliability | Two previously controllable lamps are currently unavailable; re-pairing attempts were unsuccessful. Diagnose original integration and device protocol before further resets. No claim that all lights work. |
+| PC connection lamp | Proposed freshness-based heartbeat for Home Assistant; existing status/stop helpers do not establish that the PC is online. Heartbeat helper not confirmed. Distinguish application offline, idle, active and stale; no green status from the mere presence of controls. |
+
+### Acceptance gates
+
+1. Confirm a completed daily Restic snapshot, real-file restore with independent credentials, and safe weekly capacity. Verify the retry when the encrypted USB disk is connected and manually unlocked. Keep historical backups; no automatic deletion/pruning.
+2. Recover the two unavailable lights using their original integration; then verify the actual installed desktop version and hashes before testing native Assist with Ollama stopped. Test one harmless explicitly exposed light, confirm its resulting state and manual fallback. Prefer verified HTTPS for HA; the audit observed an explicit private HTTP exception, not encrypted token transport.
+3. Deploy and test a heartbeat with age/timeout and a separate application status. Verify idle, PC shutdown, connection loss, restart and stale readings; a heartbeat is not evidence that a command succeeded.
+4. Restore the Pi backup on a second device using an isolated network and distinct address/identity. Keep production DNS/DHCP, smart-home automations and backup jobs disabled on the test clone until individually validated. Check database integrity and sample documents before a cutover. No automatic production replacement.
+5. Verify the next unattended Pi backup, then restore storage-dependent cloud and document services only after validating their mounts and independent backups.
+
+The local v0.7/v0.8, auditor, migration resolver and backup manager packages are development artifacts, not published releases in this checkpoint. The latest versioned desktop implementation in this repository remains v0.6 unless a separately reviewed source export is committed. Backup Manager 0.3 had several target-machine setup corrections; the local installed script may differ from the original package. Its reported restore probes are not a full data restore. Automated counts above come from the corresponding local package reports; neither a new Windows run nor a new Pi run was performed for this documentation update.
+
 ## Three development checkpoints
 
 | Date | What changed | What the evidence covers |
@@ -30,7 +56,7 @@ Version numbers for the Linux modules come from the first inventory. Later repor
 4. Restore the databases and data for Nextcloud and Paperless-ngx before starting dependent containers. Open an existing document over private HTTPS, ingest one test file twice, check OCR and duplicate handling, and retrieve the original.
 5. Verify the camera import destination and restore an independent copy of a sample photo. An earlier phone deletion left the archive copy intact. This is only one part of the recovery test.
 
-## Mistress 0.6 — Ambient Intelligence
+## Mistress 0.6 — Ambient Intelligence (versioned baseline)
 
 The [Windows package](../windows/mistress/README.txt) upgrades an existing Unified 0.5.1 installation. It includes a hash-checked installer, verification and rollback. Models, private databases and device settings stay local.
 
@@ -55,7 +81,7 @@ cd windows/mistress
 PYTHONPATH=App:. python3 -m unittest discover -s tests -q
 ```
 
-## Windows acceptance
+## Windows acceptance (0.6 baseline; repeat on the current installation)
 
 - [ ] Close Mistress, confirm the 0.5.1 baseline, follow [the upgrade instructions](../windows/mistress/README.txt) and run `VERIFY.cmd`. Approve the optional Vosk download separately.
 - [ ] Check that the microphone starts off. Enable it explicitly, ask “Computer, wie spät ist es?” without starting Qwen, then test mute, tray controls, unplugging and restart. Record false triggers. The wake word cannot authenticate a speaker.
