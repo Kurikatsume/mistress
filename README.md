@@ -6,7 +6,7 @@
 
 *Technology as a practice of care.*
 
-[Development checkpoint](docs/DEVELOPMENT-2026-12-28.md) · [Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Philosophy](docs/PHILOSOPHY.md) · [Design library](design-library/README.md) · [License](LICENSE)
+[Development checkpoint](docs/DEVELOPMENT-2026-12-29.md) · [Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Philosophy](docs/PHILOSOPHY.md) · [Design library](design-library/README.md) · [License](LICENSE)
 
 </div>
 
@@ -48,7 +48,7 @@ The [Mistress Philosophy and Design Standards](docs/PHILOSOPHY.md) define eleven
 
 ## Development and availability
 
-**Development snapshot · 28 December 2026**
+**Development snapshot · 29 December 2026**
 
 | Module | Development status | Source / detail |
 | :--- | :--- | :--- |
@@ -60,7 +60,7 @@ The [Mistress Philosophy and Design Standards](docs/PHILOSOPHY.md) define eleven
 | Home Assistant | 🟢 Local integration running | Local dashboard, themes, sensors and mobile access |
 | ServCunt OPS | 🟢 Local telemetry reported running | Collector and dashboard. Account for file writes during storage migration. |
 | Nextcloud & Paperless-ngx | 🟡 Installed; recovery pending | Previously accessible over private HTTPS. Containers stopped after external storage removal. |
-| Local AI | 🟡 Inference demonstrated | Ollama and Qwen 2.5 7B on Windows. Linux comparison and permission-controlled tools planned. |
+| Local AI / Mistress 0.6 | 🟡 Source available; live acceptance pending | [Ambient Intelligence](windows/mistress/README.txt) · local voice, knowledge and memory, explicit permissions, on-demand Ollama, optional Home Assistant bridge. 115 automated tests passed; live Windows acceptance pending. |
 | Media | 🟡 Experimental customization | Local icon layer; visual and update compatibility review pending |
 | Design Library 0.1 | 🟢 Source available | [Design system](design-library/README.md) · tokens, fonts, assets and adapters |
 | Pi-hole | 🟡 Browser-only theme tested | Art / Night / Clear; experimental scoped userstyle, not a server patch |
@@ -76,7 +76,7 @@ See the [28 December development checkpoint](docs/DEVELOPMENT-2026-12-28.md) for
 
 The homeserver core was recovered to its original system storage after external storage became unavailable. Personal cloud and document services previously ran but require storage recovery and restore verification. A replacement SSD migration is planned; The replacement-drive migration and application restore remain open.
 
-Local AI inference has been demonstrated on a Windows desktop with Ollama and Qwen 2.5 7B (32.48 generated tokens/s in one local test). A Linux dual-boot experiment is planned to compare performance and preserve access to Windows-only creative software. A shared model store and a permission-controlled desktop agent remain proposals.
+Local AI inference has been demonstrated on a Windows desktop with Ollama and Qwen 2.5 7B (32.48 generated tokens/s in one local test). A Linux dual-boot experiment is planned to compare performance and preserve access to Windows-only creative software. A shared model store remains a proposal. Mistress 0.6 now includes permission-controlled local actions and an opt-in local voice listener, with real-device acceptance still pending.
 
 Security monitoring should remain lightweight and actionable. Mobile notification delivery has been tested; end-to-end security monitor deployment remains unverified.
 

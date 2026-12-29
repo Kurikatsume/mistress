@@ -1,0 +1,7 @@
+type: entities
+title: Mistress
+entities:
+  - entity: input_text.mistress_status
+    name: Betriebsstatus (letzte Meldung)
+  - entity: input_button.mistress_ruhe
+    name: Vorlesen stoppen
