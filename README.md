@@ -18,10 +18,6 @@ Mistress is a modular, local-first homeserver project. It brings system health, 
 
 It is being developed in a real household, one practical problem at a time. The goal is not another universal cloud platform, but technology which people can understand, own, maintain and adapt.
 
-<div align="center">
-<img src="mistress-dashboard.webp" width="100%" alt="A woman paints a bright landscape inside a dark industrial room — the Lavender Art artwork." />
-
-*Lavender Art — making digital infrastructure feel like home.*
 </div>
 
 ### What runs where
