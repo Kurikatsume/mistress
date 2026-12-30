@@ -1,0 +1,24 @@
+# Mistress Voice 0.8.1 — security and portability checkpoint
+
+Mistress is the modular server ecosystem. ServCunt is optional maintenance and backup tooling. Mistress Voice is an optional language interface. Native Home Assistant, Paperless and Nextcloud remain independently usable.
+
+## Voice authorization
+
+The reviewed policy module in [components/voice/voice_policy.py](../components/voice/voice_policy.py) is independent of audio, AI and GUI code. Direct voice actions require two matching recognitions, one exact exposed light, and explicit on/off. A fresh catalog and state read precede a write; verify state afterwards without retrying. Other native actions require confirmation in the desktop client. No automatic external AI call or shell dispatch.
+
+## Portability and tests
+
+The local development package supports a hash-checked code upgrade from 0.7 or 0.8, with rollback. It retains existing data and credentials. A terminal-based HTTPS client demonstrates portability of the native adapter. The complete desktop GUI and audio lifecycle are still Windows-specific. 160 automated tests passed in an isolated Python environment and again from an extracted package. Real devices, audio hardware, Windows authentication, and a live Linux connection remain acceptance tasks. This repository publishes the standalone policy and architectural notes; the complete upgrade is separately distributed for local review.
+
+## Security standards
+
+- Use local services with least privilege and independent manual controls.
+- Treat speech, retrieved documents, and model answers as untrusted data.
+- Prefer verified TLS. A Home Assistant token's actual server permissions matter independently of client restrictions.
+- Keep secrets, live deployment settings, internal inventory, and personal data local.
+- Require explicit approvals for publication and security-sensitive changes. Publish generic examples only.
+- Pin and review dependencies and images; preserve offline recovery procedures and test restores independently.
+- Verify artifact provenance. A checksum alone is not a signature.
+- Treat historical Git references as a separate privacy remediation task; do not assume rewriting a branch erases external copies.
+
+See [the project philosophy](PHILOSOPHY.md).
