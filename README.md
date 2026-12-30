@@ -6,7 +6,7 @@
 
 *Technology as a practice of care.*
 
-[Development checkpoint](docs/DEVELOPMENT-2026-12-29.md) · [Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Philosophy](docs/PHILOSOPHY.md) · [Design library](design-library/README.md) · [License](LICENSE)
+[Latest Voice checkpoint](docs/VOICE-0.8.1.md) · [Development checkpoint](docs/DEVELOPMENT-2026-12-29.md) · [Development roadmap](docs/ROADMAP.md) · [Architecture](docs/ARCHITECTURE.md) · [Philosophy](docs/PHILOSOPHY.md) · [Design library](design-library/README.md) · [License](LICENSE)
 
 </div>
 
@@ -54,6 +54,8 @@ The [Mistress Philosophy and Design Standards](docs/PHILOSOPHY.md) define ninete
 
 **30 December 2026** · [26 Dec · First inventory](docs/DEVELOPMENT-2026-12-26.md) → [28 Dec · Storage recovery](docs/DEVELOPMENT-2026-12-28.md) → [29 Dec · Backup and desktop progress](docs/DEVELOPMENT-2026-12-29.md)
 
+**Mistress Voice 0.8.1:** Reviewed source and upgrade package are available; Windows installation and package verification succeeded on 30 December. Live voice, Home Assistant and security acceptance tests remain open. See the [0.8.1 checkpoint](docs/VOICE-0.8.1.md) for details.
+
 The dated checkpoints above describe past development. For current design decisions, use the [component guide](docs/COMPONENTS.md) and [charter](docs/PHILOSOPHY.md). The repository contains selected source and prototypes. Check each module’s own instructions before use.
 
 ### Project guide
@@ -62,7 +64,7 @@ The dated checkpoints above describe past development. For current design decisi
 | --- | --- |
 | Home services | [Architecture](docs/ARCHITECTURE.md) and the original applications’ documentation |
 | ServCunt | [Process Agent and Process Center](windows/process-agent/) · [Earlier backup design](docs/BACKUP-02.md) · [Script backup branch](https://github.com/Kurikatsume/mistress/tree/windows-self-backup) |
-| Mistress Voice | [Desktop upgrade guide](windows/mistress/README.txt) · [Local actions](windows/mistress/App/action_engine.py) |
+| Mistress Voice | [0.8.1 upgrade guide](windows/mistress-v0.8.1/README.txt) · [Security and verification checkpoint](docs/VOICE-0.8.1.md) · [Earlier 0.6 baseline](windows/mistress/) |
 | Local knowledge | [Knowledge and Memory](docs/KNOWLEDGE-MEMORY.md) · [Context Engine](windows/mistress/App/context_engine.py) |
 | Contributions | [Roadmap](docs/ROADMAP.md) · [Review criteria](docs/COMPONENTS.md#acceptance-tests) |
 
