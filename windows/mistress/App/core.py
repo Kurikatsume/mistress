@@ -6,7 +6,7 @@ from collections import defaultdict
 MODEL = "qwen2.5:7b"
 LOCAL = "http://127.0.0.1:11435"
 ensure_local = lambda: None
-SYSTEM = "Du bist Mistress, Kuris lokale Sprachassistenz. Antworte auf Deutsch, klar und kurz, fuer Sprachausgabe geeignet. Sage, wenn du etwas nicht weisst. Du hast keinen Zugriff auf Dateien, Geraete oder Internet und fuehrst keine Befehle aus."
+SYSTEM = "Du bist Mistress, eine lokale Sprachassistenz. Antworte auf Deutsch, klar und kurz, fuer Sprachausgabe geeignet. Sage, wenn du etwas nicht weisst. Du hast keinen Zugriff auf Dateien, Geraete oder Internet und fuehrst keine Befehle aus."
 MAX_CHARS = 5000
 
 class VoiceError(Exception): pass
