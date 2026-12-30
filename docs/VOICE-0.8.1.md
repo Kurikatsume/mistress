@@ -8,7 +8,7 @@ The reviewed policy module in [components/voice/voice_policy.py](../components/v
 
 ## Portability and tests
 
-The local development package supports a hash-checked code upgrade from 0.7 or 0.8, with rollback. It retains existing data and credentials. A terminal-based HTTPS client demonstrates portability of the native adapter. The complete desktop GUI and audio lifecycle are still Windows-specific. 160 automated tests passed in an isolated Python environment and again from an extracted package. Real devices, audio hardware, Windows authentication, and a live Linux connection remain acceptance tasks. This repository publishes the standalone policy and architectural notes; the complete upgrade is separately distributed for local review.
+The local development package supports a hash-checked code upgrade from 0.7 or 0.8, with rollback. It retains existing data and credentials. A terminal-based HTTPS client demonstrates portability of the native adapter. The complete desktop GUI and audio lifecycle are still Windows-specific. 160 automated tests passed in an isolated Python environment and again from an extracted package. Real devices, audio hardware, Windows authentication, and a live Linux connection remain acceptance tasks. The complete reviewed upgrade source, installers, rollback, portable Linux client and automated tests are preserved in [windows/mistress-v0.8.1](../windows/mistress-v0.8.1/). The earlier desktop baseline remains available separately. The original ZIP SHA-256 is `a5d3a1ee256979818a3c0a98dec43c5d6ac141cf573e04fb2b987b9e1a7139d3`.
 
 ## Security standards
 
