@@ -1,0 +1,71 @@
+name: Greetings
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+jobs:
+  greeting:
+    name: Greet first-time contributors
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      # Never checkout or execute pull request code in this privileged workflow.
+      - uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d # v3.1.0
+        with:
+          repo_token: ${{ github.token }}
+          issue_message: |
+            ## Welcome to MISTRESS! 🖤
+
+            Thank you for opening your first issue.
+
+            Bug reports, questions, ideas and constructive criticism are welcome.
+            You don't need to be an expert to contribute.
+
+            Please describe what happened, what you expected and, if relevant,
+            the affected component and version. Share only anonymized logs or
+            screenshots. Never include personal data, passwords, tokens or other secrets.
+
+            If you discover a security vulnerability, please report it privately
+            rather than disclosing sensitive details in a public issue.
+
+            Your feedback helps make technology more accessible, independent
+            and human-controlled.
+
+            **Hack the system, not the people.**
+
+            Stay curious. Stay independent.
+          pr_message: |
+            ## Welcome to MISTRESS! 🖤
+
+            Thank you for opening your first pull request.
+
+            MISTRESS is about digital sovereignty, privacy, accessibility and
+            technological independence. Every contribution helps make technology
+            a little more human-controlled.
+
+            You don't need to be an expert to contribute. Curiosity, transparency
+            and a willingness to learn matter more than perfection.
+
+            Please keep our core principles in mind:
+
+            - Human control over automation.
+            - Local-first, privacy by design.
+            - Security without unnecessary complexity.
+            - Accessible technology for everyone.
+            - No hidden dependencies or unnecessary data collection.
+            - Document your changes, limitations and potential risks.
+
+            Mistakes are part of learning. Questions are welcome.
+            Constructive criticism makes us stronger.
+
+            **Hack the system, not the people.**
+
+            Stay curious. Stay independent.
+
+            Welcome aboard.
