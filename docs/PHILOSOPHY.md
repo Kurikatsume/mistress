@@ -2,7 +2,7 @@
 
 > Every intelligent function must have a manual fallback. The human must remain in control.
 
-**Design charter · 28 December 2026**
+**Design charter 1.1 · 30 December 2026** · M-01 through M-11 retained from 28 December.
 
 ## Why Mistress exists
 
@@ -27,6 +27,33 @@ This is not a rejection of external AI or collective infrastructure. The goal is
 | M-09 | Accessibility and energy awareness | Offer alternative input and output methods, readable controls and clear status. Measure energy and resource use; do not keep expensive computation active without a purpose. |
 | M-10 | Solidarity without coercion | Share knowledge and reusable tools, not control over other people's systems. Participation must be voluntary, accessible without specialist hardware where feasible, and free from centralized household surveillance. |
 | M-11 | No compulsory AI | Never make AI adoption a condition for access to essential household functions; maintain understandable documentation and independent human decision-making. |
+| M-12 | Access and learning | A first-time user can start with ordinary hardware, preview changes and find the commands, costs and dependencies behind each step. |
+| M-13 | Exit paths | For each critical dependency, document an export, an alternative and a restore test from an independent copy. |
+| M-14 | Accessible interaction | Complete a routine task without speech or color cues. Stop audio and close the interface immediately. |
+| M-15 | Right to rest | Scheduled work leaves focus and recordings intact. Test a week without routine intervention and record time spent on repairs. |
+| M-16 | Privacy of others | A cancelled preview leaves no inventory. Unknown and guest devices have no persistent individual history by default. |
+| M-17 | Independent authorization | An external policy check rejects out-of-scope actions even if a model requests them. A wake word grants no authority. |
+| M-18 | Offline operation | With internet and remote access disconnected, verify local controls, document access and the recovery guide. Identify exceptions. |
+| M-19 | Voluntary cooperation | A household can join, share a guide and leave without disclosing its device list or granting administrative access. |
+
+## Hacker ethics in practice
+
+The [Chaos Computer Club’s Hacker Ethics](https://www.ccc.de/de/hackerethik) inform these project decisions. The following tests are our interpretation.
+
+| Principle | A practical question for reviewers |
+| --- | --- |
+| Access | Can a newcomer learn how the installer works and change its choices? |
+| Freedom of information | Can someone reproduce a fix from a public example with synthetic data? |
+| Decentralization | Can the household recover if a vendor, registry or administrator disappears? |
+| Equal participation | Can anyone contribute under a chosen name and receive review based on the work? |
+| Art and beauty | Does the design express a personal aesthetic while keeping controls legible in a plain theme? |
+| Quality of life | What time or attention does this feature give back after maintenance costs? |
+| Respect for other people’s data | What remains on disk after a guest leaves or a preview is cancelled? |
+| Public knowledge and private lives | Can a report be shared without revealing who lives here or when someone was home? |
+
+Publish methods, anonymized findings and reusable examples. Keep operational records inside the household. People affected by a sensor need a way to understand it, decline participation and request removal of their records.
+
+See the [component guide and acceptance tests](COMPONENTS.md) for a review checklist.
 
 ## Application to Mistress
 

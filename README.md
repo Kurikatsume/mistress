@@ -24,6 +24,14 @@ It is being developed in a real household, one practical problem at a time. The 
 *Lavender Art — making digital infrastructure feel like home.*
 </div>
 
+### What runs where
+
+**Mistress** is the whole home system. Each household chooses where to run its services. Use the existing interfaces for Home Assistant, Nextcloud and Paperless-ngx.
+
+**ServCunt** links a desktop to a home server for maintenance, network checks, backups and recovery. **Mistress Voice** adds optional speech, on-demand local models and individually approved external requests. The two modules have separate permissions. Home Assistant must remain usable with both turned off.
+
+[How the components fit together](docs/COMPONENTS.md) · [Hacker ethics in practice](docs/PHILOSOPHY.md#hacker-ethics-in-practice) · [Open acceptance tests](docs/COMPONENTS.md#acceptance-tests)
+
 ## From global knowledge to individual autonomy
 
 | Scale | What Mistress stands for |
@@ -44,50 +52,23 @@ Mistress therefore treats AI as an optional layer over reliable, understandable 
 
 > Every intelligent function must have a manual fallback. The human must remain in control.
 
-The [Mistress Philosophy and Design Standards](docs/PHILOSOPHY.md) define eleven standards (M-01–M-11) and acceptance criteria for manual control, privacy, local-first processing, resilience, portability, transparent automation, sustainable computing and voluntary participation. These are design requirements, not a claim of full present-day compliance.
+The [Mistress Philosophy and Design Standards](docs/PHILOSOPHY.md) define nineteen standards (M-01–M-19) and acceptance criteria for manual control, privacy, local-first processing, resilience, portability, transparent automation, sustainable computing and voluntary participation. These are design requirements, not a claim of full present-day compliance.
 
 ## Development and availability
 
-**29 December 2026** · [26 Dec · First inventory](docs/DEVELOPMENT-2026-12-26.md) → [28 Dec · Storage recovery](docs/DEVELOPMENT-2026-12-28.md) → [29 Dec · Backup and desktop progress](docs/DEVELOPMENT-2026-12-29.md)
+**30 December 2026** · [26 Dec · First inventory](docs/DEVELOPMENT-2026-12-26.md) → [28 Dec · Storage recovery](docs/DEVELOPMENT-2026-12-28.md) → [29 Dec · Backup and desktop progress](docs/DEVELOPMENT-2026-12-29.md)
 
-🟢 Last reported working or source present as described · 🟡 Partial or awaiting verification · 🟠 Recovery required · ⚪ Planned
+The dated checkpoints above describe past development. For current design decisions, use the [component guide](docs/COMPONENTS.md) and [charter](docs/PHILOSOPHY.md). The repository contains selected source and prototypes. Check each module’s own instructions before use.
 
-This snapshot combines development reports and source checks. Linux versions refer to the first inventory. A local installation can be ahead of Git. The repository does not contain a full homeserver installer or a backup of household data.
+### Project guide
 
-### Homeserver and monitoring
-
-| Module | Development status | Source / detail |
-| :--- | :--- | :--- |
-| Mistress Core & Health 1.4.1 | 🟢 Recovered on system storage | SQLite integrity and service startup passed locally. Check recurring runs after reboot. Linux source export pending. |
-| Analytics 1.4.0 | 🟢 Local history | Descriptive 24-hour statistics. Recheck history after recovery. |
-| Communication Center 1.4.1 | 🟢 Local prototype | Notifications and message export to Home Assistant. |
-| Home Assistant & Matter | 🟢 Local integration | Dashboard, themes, sensors and mobile access. HA Export 1.3.2 supplies read-only JSON with freshness checks. |
-| Pi-hole & Unbound | 🟢 DNS services | Both reported running after recovery. Snowflake also ran separately. Browser themes are independent of DNS. |
-| ServCunt OPS 1.0 | 🟢 Local telemetry | Collector and dashboard. Pause this writer before moving Home Assistant data. |
-| Network 0.2 | 🟡 Partial coverage | Read-only inventory, DNS/DHCP, changes and TLS pinning. [Confirm the 30-minute timer after recovery](docs/DEVELOPMENT-2026-12-29.md#homeserver-and-storage). |
-| Security Lite | 🟡 Prepared | Mobile push worked in isolation. Alert deduplication and end-to-end operation remain open. |
-
-### Backup and personal data
-
-| Module | Development status | Source / detail |
-| :--- | :--- | :--- |
-| Raspberry Pi Backup 1.3.3 | 🟡 Successful run reported | SMB archive check and both SQLite snapshots passed after reconnection. Verify the next scheduled run, Restic coverage and an independent restore. |
-| Windows Backup 0.2 | 🟡 Installer prepared separately | [Versioned Restic design](docs/BACKUP-02.md) · selected daily and broader monthly backups. Windows, VSS and both restore targets await testing. |
-| Migration Auditor | 🟡 Audit complete | Resumable copy tool with SHA-256 verification prepared locally. Remaining files and independent copies still need verification. |
-| Nextcloud & Paperless-ngx | 🟠 Recovery required | Previously available over private HTTPS. Seven containers stopped after disk removal. Restore storage and databases before starting them. |
-| Document import | 🟡 Importer prepared | Check scheduled ingestion, OCR, duplicate prevention and original retention after recovery. |
-| Camera archive | 🟡 Transfer tested | A test photo survived deletion on the phone. Confirm the active transfer path and restore an independent copy. |
-
-### Windows and local AI
-
-| Module | Development status | Source / detail |
-| :--- | :--- | :--- |
-| Windows Process Center | 🟡 0.4 in Git, 0.5 local | [Process Agent 0.1 and Process Center 0.4](windows/process-agent/) · task progress, SHA-256 comparison and ETA for measurable work. The 0.5 source export is pending. |
-| Git self-backup | 🟡 Source checkpoint present | [Separate branch](https://github.com/Kurikatsume/mistress/tree/windows-self-backup) for selected scripts. Verify the scheduled trigger and recovery separately. |
-| Local inference | 🟢 Windows baseline | [Ollama and Qwen 2.5 7B](docs/DEVELOPMENT-2026-12-28.md#local-ai-baseline-and-next-experiment) · 32.48 generated tokens/s in one run with a 4,096-token context. |
-| Knowledge & Memory | 🟡 Source available | [Local search](docs/KNOWLEDGE-MEMORY.md), separate public and private stores, optional Kiwix archives, profiles and [Context Engine 0.4](windows/mistress/App/context_engine.py). |
-| Actions 0.5 & Usability 0.5.1 | 🟡 Source available | [Allowlisted actions](windows/mistress/App/action_engine.py), light state checks, approved programs, speech stop and selectable Whisper models. |
-| Mistress 0.6 · Ambient Intelligence | 🟡 Upgrade available | [Upgrade from 0.5.1](windows/mistress/README.txt) · opt-in “Computer”, on-demand Ollama and optional Home Assistant bridge. 115 automated tests passed. Live acceptance pending. |
+| Area | Where to start |
+| --- | --- |
+| Home services | [Architecture](docs/ARCHITECTURE.md) and the original applications’ documentation |
+| ServCunt | [Process Agent and Process Center](windows/process-agent/) · [Earlier backup design](docs/BACKUP-02.md) · [Script backup branch](https://github.com/Kurikatsume/mistress/tree/windows-self-backup) |
+| Mistress Voice | [Desktop upgrade guide](windows/mistress/README.txt) · [Local actions](windows/mistress/App/action_engine.py) |
+| Local knowledge | [Knowledge and Memory](docs/KNOWLEDGE-MEMORY.md) · [Context Engine](windows/mistress/App/context_engine.py) |
+| Contributions | [Roadmap](docs/ROADMAP.md) · [Review criteria](docs/COMPONENTS.md#acceptance-tests) |
 
 ### Design and media
 
@@ -100,9 +81,7 @@ This snapshot combines development reports and source checks. Linux versions ref
 
 ## Current development priorities
 
-1. **Prove recovery.** Check the next unattended backup and restore selected files and both databases to a separate location. Keep existing copies until the restored data can be read.
-2. **Bring storage-dependent services back.** Verify the replacement SSD, mounts, power and temperature under load. Recover Nextcloud and Paperless-ngx and test one complete import.
-3. **Test Mistress 0.6 on Windows.** Follow the [acceptance sequence](docs/DEVELOPMENT-2026-12-29.md#windows-acceptance) for microphone control, deterministic actions, local inference and rollback.
+Protect guest privacy, verify recovery independently and test routine controls without AI. Each change should make everyday use easier. Tell us what someone can do with the feature and how to switch it off.
 
 ## Lavender Art · a shared visual language
 
@@ -116,7 +95,7 @@ The [Mistress Design Library](design-library/README.md) supplies a common palett
 ## What comes next
 
 - **Safety and reliability:** restore tests, unattended network checks, least-privilege review and reproducible installation.
-- **A connected control center:** connect network summaries, notifications and process progress to one dashboard.
+- **ServCunt maintenance.** Show only necessary status summaries and link to each service’s own interface.
 - **A personal digital home:** local document and media management, accessible controls, independent backups.
 - **Optional local AI:** private, resource-aware assistance with explicit permissions and no default external inference.
 - **Community-ready modules:** share tested installations and documentation without centrally managing other households.
@@ -140,6 +119,6 @@ The [Mistress Design Library](design-library/README.md) supplies a common palett
 
 *Built for autonomy.*
 
-**A project by [Kuri](https://github.com/Kurikatsume).** · Est. 2026
+**[Project maintainer](https://github.com/Kurikatsume)** · Est. 2026
 
 </div>
