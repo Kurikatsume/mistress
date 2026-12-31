@@ -16,6 +16,10 @@ Home Assistant owns the device inventory for automation, aliases, rooms and Assi
 
 Each module has its own settings, credentials and update path. Aim for low cost and reuse available hardware. Test desktop portability on Windows and Linux first. A local web interface is an option. Prefer existing voice hardware over a dedicated device project. Mobile access uses supported applications with explicit permissions. General remote administration and public model endpoints are outside this design.
 
+### Smart Home Maintenance (ServCunt)
+
+[Read-only prototype and planned workflow](../components/servcunt/smart-home-maintenance/). Inventory and repair recommendations belong in ServCunt. Home Assistant remains the authority for device control and device removal. The prototype reports registry state and optional offline state evidence; live audit, dependency checks, discovery handling, approved cleanup and UI integration are not implemented yet.
+
 ## Acceptance tests
 
 Use synthetic examples for public reports. For each test, specify the platform, expected behavior, observed result and remaining uncertainty. Distinguish a simulation from a test on real hardware.
