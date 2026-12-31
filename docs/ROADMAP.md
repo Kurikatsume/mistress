@@ -53,6 +53,14 @@ The [current checkpoint](DEVELOPMENT-2026-12-29.md) records evidence and availab
 - [ ] Test Jellyfin adapter on the actual client version.
 - [ ] Add consistent health/error state labels across interfaces; test on desktop and mobile.
 
+### ServCunt · Smart Home Maintenance — planned and prototyped
+
+- [x] Add a read-only [inventory prototype](../components/servcunt/smart-home-maintenance/) with synthetic tests. Distinguish disabled, unavailable, not observed and available (including off).
+- [ ] Connect one-click inventory to ServCunt's existing local maintenance workflow; live states, configuration-entry health and validated network/IP mapping.
+- [ ] Review duplicate and orphan hints, integration overlaps and rediscovery; offer explicit ignore choices for confirmed redundant discoveries.
+- [ ] Test dependency checks across scenes, scripts, automations, dashboards and external clients. Verify backup and restore, preview exact targets, require per-target approval and recheck before supported API removal.
+- [ ] Perform live acceptance on the target Home Assistant instance; preserve working lighting, Zigbee and native controls. Add optional read-only scheduled health checks only after validation.
+
 ## 03 · Personal digital infrastructure — in progress
 
 - [ ] Local document and media organization with individual permissions.
