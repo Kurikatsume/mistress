@@ -82,6 +82,16 @@ The [current checkpoint](DEVELOPMENT-2026-12-29.md) records evidence and availab
 - [ ] Verify private and public retrieval with real local archives. Confirm private data remains local and external requests require deliberate approval.
 - [ ] Keep local inference endpoint private; no public port exposure.
 
+### Mistress Voice · Optional local prompt optimization — planned
+
+A small, switchable preparation step for people who prefer to dictate or write an unstructured request before using a more capable external model. Reuse the existing on-demand local LLM; this is a local preprocessing feature, not a new foundation model or a requirement for ordinary voice commands.
+
+- [ ] Add an opt-in prompt optimizer (default off) for speech transcripts and typed requests, with a direct bypass and a locally editable preview of the original and revised prompt.
+- [ ] Preserve the user's intent, language and constraints. Structure the goal, context, requirements and desired output; mark missing information with short placeholders and ask up to three clarification questions only when needed. Never invent facts or silently add personal memory.
+- [ ] Offer local use or an explicit, per-request handoff of the reviewed text to a user-selected external model. Start with copy/paste into an existing subscription interface; API integration is optional and must be separately authorized and cost-aware. A consumer subscription does not necessarily include API access.
+- [ ] Keep optimization local until the user deliberately approves a transfer; allow redaction, cancellation and editing. Do not send private archives, credentials or background context automatically. The optimizer must not execute commands, call tools or modify Home Assistant.
+- [ ] Test intent preservation, ambiguous inputs, privacy, failure/timeout fallback and responsiveness on available hardware. Record local latency and whether the rewritten requests reduce unnecessary follow-up work. Keep ordinary home controls independent of this feature.
+
 ### Personal data and portability
 
 - [x] Camera upload tested. Deleting a test photo on the phone left the archived copy intact.
