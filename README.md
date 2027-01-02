@@ -9,4 +9,4 @@ Mistress is a personal home-server experiment about taking back control of every
 
 This is an experimental collection of source code and documentation, not a finished product. Installation, recovery and compatibility tests are ongoing.
 
-[Design library](design-library/README.md) · [License](LICENSE)
+[Components](docs/COMPONENTS.md) · [Design library](design-library/README.md) · [License](LICENSE)
